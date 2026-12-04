@@ -36,6 +36,7 @@ const projects: ProjectItem[] = [
     title: "CLASS-SYNC",
     description:
       "Class-Sync is a mobile app designed to help university students seamlessly manage their academic and social lives in one platform. By combining a smart academic planner, social event organizer, Class-Sync empowers students to stay on top of their coursework while remaining socially engaged and mentally balanced.",
+    image: "/assets/portfolio/class-sync-mockup.png",
     imagePosition: "right",
     href: "#contact",
   },
@@ -96,18 +97,45 @@ const Portfolio = () => {
 
               {/* Mockup Image */}
               <div
-                className={`relative min-h-[280px] w-full bg-muted/30 md:min-h-[420px] lg:min-h-[524px] ${
-                  isImageLeft ? "md:order-1" : "md:order-2"
-                }`}
+                className={`relative min-h-[280px] w-full md:min-h-[420px] lg:min-h-[524px] ${
+                  project.id === "class-sync"
+                    ? "flex h-[280px] items-center justify-center bg-[#E5E5E5] md:block md:h-auto"
+                    : "bg-muted/30"
+                } ${isImageLeft ? "md:order-1" : "md:order-2"}`}
               >
                 {project.image ? (
-                  <Image
-                    src={project.image}
-                    alt={`${project.title} mockup`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 496px"
-                    className={project.imageObjectClass || "object-cover"}
-                  />
+                  project.id === "class-sync" ? (
+                    <>
+                      <Image
+                        src={project.image}
+                        alt={`${project.title} mockup`}
+                        width={493}
+                        height={524}
+                        className="h-full w-auto object-contain md:hidden"
+                        style={{
+                          maskImage:
+                            "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
+                          WebkitMaskImage:
+                            "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
+                        }}
+                      />
+                      <Image
+                        src={project.image}
+                        alt={`${project.title} mockup`}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 496px"
+                        className="hidden object-cover md:block"
+                      />
+                    </>
+                  ) : (
+                    <Image
+                      src={project.image}
+                      alt={`${project.title} mockup`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 496px"
+                      className={project.imageObjectClass || "object-cover"}
+                    />
+                  )
                 ) : (
                   <div className="flex h-full w-full items-center justify-center bg-muted/40 p-8 text-center">
                     <div className="rounded-lg border border-border bg-surface px-6 py-4 shadow-card">

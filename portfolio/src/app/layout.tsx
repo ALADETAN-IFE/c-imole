@@ -33,6 +33,11 @@ export const metadata: Metadata = {
   other: {
     designer: "Christiana Omole",
   },
+  icons: {
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
+  },
   robots: {
     index: true,
     follow: true,
