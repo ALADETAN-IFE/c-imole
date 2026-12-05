@@ -17,7 +17,7 @@ export default function Home() {
           aria-hidden="true"
           className="pointer-events-none absolute top-0 right-0 hidden h-157.25 w-180 overflow-hidden lg:block"
         >
-          <div className="absolute right-14.25 bottom-0 h-219.25 w-194.25">
+          <div className="absolute -right-14.25 bottom-0 h-219.25 w-194.25">
             <Image
               src="/assets/hero/blob-bg.svg"
               alt=""
