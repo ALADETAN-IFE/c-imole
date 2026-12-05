@@ -22,7 +22,7 @@ export default function Home() {
               src="/assets/hero/blob-bg.svg"
               alt=""
               fill
-              priority
+              preload
               className="object-contain"
             />
           </div>
@@ -45,7 +45,7 @@ export default function Home() {
                 alt="Christiana Omole"
                 width={720}
                 height={975}
-                priority
+                preload
                 className="absolute top-[-9.57%] left-[22.54%] h-[144.76%] w-[64.11%] max-w-none object-cover"
               />
             </div>

@@ -45,7 +45,7 @@ const Hero = () => {
           src="/assets/hero/portrait.png"
           alt="Christiana Omole"
           fill
-          priority
+          preload
           className="object-cover object-top"
         />
       </div>
