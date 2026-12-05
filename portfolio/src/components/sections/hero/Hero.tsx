@@ -17,7 +17,7 @@ const Hero = () => {
         </h1>
 
         <p className="mt-4 max-w-[521px] text-[18px] font-normal leading-normal text-text lg:mt-[12px]">
-          I’m a product designer with 2 years experience, building interface for
+          I'm a product designer with 2 years experience, building interface for
           logistics, tourism, education, food, and consumer web applications.
           Working on creativity and skills, I specialize on creating digital
           look that not only look remarkable but prioritize user centricity.
