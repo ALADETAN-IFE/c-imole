@@ -12,7 +12,7 @@ export default function Home() {
       <Header />
 
       {/* Hero Banner with Desktop Blob & Portrait */}
-      <div className="relative mx-auto w-full max-w-[1440px]">
+      <div className="relative mx-auto w-full max-w-375">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-0 right-0 hidden h-[629px] w-[720px] overflow-hidden lg:block"
