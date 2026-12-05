@@ -15,9 +15,9 @@ export default function Home() {
       <div className="relative mx-auto w-full max-w-375">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 right-0 hidden h-[629px] w-[720px] overflow-hidden lg:block"
+          className="pointer-events-none absolute top-0 right-0 hidden h-157.25 w-180 overflow-hidden lg:block"
         >
-          <div className="absolute right-[-57px] bottom-0 h-[877px] w-[777px]">
+          <div className="absolute right-14.25 bottom-0 h-219.25 w-194.25">
             <Image
               src="/assets/hero/blob-bg.svg"
               alt=""
@@ -55,7 +55,7 @@ export default function Home() {
         <Hero />
       </div>
 
-      <main className="flex flex-col gap-20 pt-16 pb-20 md:gap-[120px] md:pt-[110px] md:pb-[100px]">
+      <main className="flex flex-col gap-20 pt-16 pb-20 md:gap-30 md:pt-27.5 md:pb-25">
         <Portfolio />
         <DesignProcess />
         <Skills />
