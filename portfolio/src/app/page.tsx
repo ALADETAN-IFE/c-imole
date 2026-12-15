@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import { Header } from "@/components/ui/header";
 import { Hero } from "@/components/sections/hero";
 import { Portfolio } from "@/components/sections/portfolio";
+import PortfolioSkeleton from "@/components/sections/portfolio/PortfolioSkeleton";
 import { DesignProcess } from "@/components/sections/design_process";
 import { Skills } from "@/components/sections/skills";
 import { Footer } from "@/components/ui/footer";
@@ -56,7 +58,9 @@ export default function Home() {
       </div>
 
       <main className="flex flex-col gap-20 pt-16 pb-20 md:gap-30 md:pt-27.5 md:pb-25">
-        <Portfolio />
+        <Suspense fallback={<PortfolioSkeleton />}>
+          <Portfolio />
+        </Suspense>
         <DesignProcess />
         <Skills />
       </main>

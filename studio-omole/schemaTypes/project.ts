@@ -1,0 +1,332 @@
+import { defineArrayMember, defineField, defineType } from 'sanity'
+
+export const projectType = defineType({
+  name: 'project',
+  title: 'Project',
+  type: 'document',
+  fields: [
+    defineField({
+      name: 'title',
+      title: 'Title',
+      type: 'string',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'slug',
+      title: 'Slug',
+      type: 'slug',
+      options: {
+        source: 'title',
+        maxLength: 96,
+      },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'subtitle',
+      title: 'Subtitle',
+      type: 'string',
+      description: 'Short tagline shown below the case study title (e.g. "Travel & Tourism Experience").',
+    }),
+    defineField({
+      name: 'summary',
+      title: 'Card Summary',
+      type: 'text',
+      rows: 4,
+      description: 'Short description shown on the home page Projects card.',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'accentColor',
+      title: 'Accent Color (Hex)',
+      type: 'string',
+      description: 'Hex color for case study headings and highlights (e.g. #008751, #00555A, #F57C00, #1565C0).',
+      initialValue: '#00555A',
+    }),
+    defineField({
+      name: 'cardImage',
+      title: 'Card Mockup Image',
+      type: 'image',
+      options: { hotspot: true },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'heroImage',
+      title: 'Case Study Hero Image',
+      type: 'image',
+      options: { hotspot: true },
+      description: 'Optional hero mockup on the detail page. Falls back to Card Mockup Image if omitted.',
+    }),
+    defineField({
+      name: 'imagePosition',
+      title: 'Card Image Side (Desktop)',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'Right', value: 'right' },
+          { title: 'Left', value: 'left' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'right',
+    }),
+    defineField({
+      name: 'order',
+      title: 'Display Order',
+      type: 'number',
+      initialValue: 1,
+    }),
+    defineField({
+      name: 'sections',
+      title: 'Case Study Sections',
+      type: 'array',
+      description: 'Modular sections for this project detail page. Add, omit, or reorder freely.',
+      of: [
+        defineArrayMember({
+          name: 'richTextSection',
+          title: 'Rich Text Section',
+          type: 'object',
+          fields: [
+            defineField({ name: 'heading', title: 'Heading', type: 'string', validation: (r) => r.required() }),
+            defineField({
+              name: 'paragraphs',
+              title: 'Paragraphs',
+              type: 'array',
+              of: [{ type: 'text' }],
+              validation: (r) => r.required().min(1),
+            }),
+            defineField({
+              name: 'callout',
+              title: 'Highlighted Callout (Optional)',
+              type: 'text',
+              rows: 2,
+            }),
+          ],
+          preview: {
+            select: { title: 'heading' },
+            prepare: ({ title }) => ({ title: title || 'Rich Text', subtitle: 'Rich Text Section' }),
+          },
+        }),
+        defineArrayMember({
+          name: 'bulletListSection',
+          title: 'Bullet List Section',
+          type: 'object',
+          fields: [
+            defineField({ name: 'heading', title: 'Heading', type: 'string', validation: (r) => r.required() }),
+            defineField({ name: 'intro', title: 'Intro Text (Optional)', type: 'text', rows: 2 }),
+            defineField({
+              name: 'items',
+              title: 'Bullet Items',
+              type: 'array',
+              of: [{ type: 'string' }],
+              validation: (r) => r.required().min(1),
+            }),
+            defineField({ name: 'calloutTitle', title: 'Callout Title (Optional)', type: 'string' }),
+            defineField({ name: 'calloutBody', title: 'Callout Body (Optional)', type: 'text', rows: 3 }),
+          ],
+          preview: {
+            select: { title: 'heading' },
+            prepare: ({ title }) => ({ title: title || 'Bullet List', subtitle: 'Bullet List Section' }),
+          },
+        }),
+        defineArrayMember({
+          name: 'audienceBannerSection',
+          title: 'Audience Banner Section',
+          type: 'object',
+          fields: [
+            defineField({ name: 'heading', title: 'Heading', type: 'string', validation: (r) => r.required() }),
+            defineField({
+              name: 'audiences',
+              title: 'Target Audiences',
+              type: 'array',
+              of: [{ type: 'string' }],
+              validation: (r) => r.required().min(1),
+            }),
+          ],
+          preview: {
+            select: { title: 'heading' },
+            prepare: ({ title }) => ({ title: title || 'Audience Banner', subtitle: 'Audience Banner' }),
+          },
+        }),
+        defineArrayMember({
+          name: 'toolsBannerSection',
+          title: 'Tools Banner Section',
+          type: 'object',
+          fields: [
+            defineField({ name: 'heading', title: 'Heading', type: 'string', initialValue: 'Tools' }),
+            defineField({
+              name: 'tools',
+              title: 'Tools',
+              type: 'array',
+              of: [
+                defineArrayMember({
+                  type: 'object',
+                  fields: [
+                    defineField({ name: 'name', title: 'Tool Name', type: 'string', validation: (r) => r.required() }),
+                    defineField({ name: 'icon', title: 'Icon (Optional)', type: 'image' }),
+                  ],
+                }),
+              ],
+              validation: (r) => r.required().min(1),
+            }),
+          ],
+          preview: {
+            select: { title: 'heading' },
+            prepare: ({ title }) => ({ title: title || 'Tools', subtitle: 'Tools Banner' }),
+          },
+        }),
+        defineArrayMember({
+          name: 'initiativeBannerSection',
+          title: 'Initiative Split Banner',
+          type: 'object',
+          fields: [
+            defineField({ name: 'heading', title: 'Heading', type: 'string', validation: (r) => r.required() }),
+            defineField({ name: 'body', title: 'Body', type: 'text', rows: 3, validation: (r) => r.required() }),
+            defineField({ name: 'image', title: 'Image', type: 'image', options: { hotspot: true } }),
+          ],
+          preview: {
+            select: { title: 'heading' },
+            prepare: ({ title }) => ({ title: title || 'Our Initiative', subtitle: 'Initiative Banner' }),
+          },
+        }),
+        defineArrayMember({
+          name: 'designProcessSection',
+          title: 'Design Process Steps',
+          type: 'object',
+          fields: [
+            defineField({ name: 'heading', title: 'Heading', type: 'string', initialValue: 'Design Process' }),
+            defineField({
+              name: 'steps',
+              title: 'Process Steps',
+              type: 'array',
+              of: [{ type: 'string' }],
+              validation: (r) => r.required().min(1),
+            }),
+          ],
+          preview: {
+            select: { title: 'heading' },
+            prepare: ({ title }) => ({ title: title || 'Design Process', subtitle: 'Process Steps' }),
+          },
+        }),
+        defineArrayMember({
+          name: 'titledItemsSection',
+          title: 'Titled Items List',
+          type: 'object',
+          fields: [
+            defineField({ name: 'heading', title: 'Heading', type: 'string', validation: (r) => r.required() }),
+            defineField({ name: 'intro', title: 'Intro Text (Optional)', type: 'text', rows: 2 }),
+            defineField({
+              name: 'items',
+              title: 'Items',
+              type: 'array',
+              of: [
+                defineArrayMember({
+                  type: 'object',
+                  fields: [
+                    defineField({ name: 'title', title: 'Title', type: 'string', validation: (r) => r.required() }),
+                    defineField({ name: 'description', title: 'Description', type: 'text', rows: 2, validation: (r) => r.required() }),
+                  ],
+                }),
+              ],
+              validation: (r) => r.required().min(1),
+            }),
+          ],
+          preview: {
+            select: { title: 'heading' },
+            prepare: ({ title }) => ({ title: title || 'Titled Items', subtitle: 'Titled Items List' }),
+          },
+        }),
+        defineArrayMember({
+          name: 'featureShowcaseSection',
+          title: 'Key Features Showcase (With Mockups)',
+          type: 'object',
+          fields: [
+            defineField({ name: 'heading', title: 'Heading', type: 'string', initialValue: 'Key Features' }),
+            defineField({
+              name: 'features',
+              title: 'Features',
+              type: 'array',
+              of: [
+                defineArrayMember({
+                  type: 'object',
+                  fields: [
+                    defineField({ name: 'title', title: 'Feature Title', type: 'string', validation: (r) => r.required() }),
+                    defineField({ name: 'description', title: 'Description', type: 'text', rows: 3, validation: (r) => r.required() }),
+                    defineField({ name: 'image', title: 'Mockup Image (Optional)', type: 'image', options: { hotspot: true } }),
+                  ],
+                }),
+              ],
+              validation: (r) => r.required().min(1),
+            }),
+          ],
+          preview: {
+            select: { title: 'heading' },
+            prepare: ({ title }) => ({ title: title || 'Key Features', subtitle: 'Feature Showcase' }),
+          },
+        }),
+        defineArrayMember({
+          name: 'visualGallerySection',
+          title: 'Visual / Diagram Gallery',
+          type: 'object',
+          fields: [
+            defineField({ name: 'heading', title: 'Heading', type: 'string', validation: (r) => r.required() }),
+            defineField({ name: 'intro', title: 'Intro Text (Optional)', type: 'text', rows: 2 }),
+            defineField({ name: 'caption', title: 'Footer Caption (Optional)', type: 'text', rows: 2 }),
+            defineField({
+              name: 'layout',
+              title: 'Grid Layout',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Single Full-Width', value: 'single' },
+                  { title: '2-Column Grid', value: 'grid-2' },
+                  { title: '3-Column Grid', value: 'grid-3' },
+                ],
+                layout: 'radio',
+              },
+              initialValue: 'single',
+            }),
+            defineField({
+              name: 'images',
+              title: 'Images',
+              type: 'array',
+              of: [
+                defineArrayMember({
+                  type: 'object',
+                  fields: [
+                    defineField({ name: 'image', title: 'Image', type: 'image', options: { hotspot: true }, validation: (r) => r.required() }),
+                    defineField({ name: 'caption', title: 'Image Caption (Optional)', type: 'string' }),
+                  ],
+                }),
+              ],
+              validation: (r) => r.required().min(1),
+            }),
+          ],
+          preview: {
+            select: { title: 'heading' },
+            prepare: ({ title }) => ({ title: title || 'Visual Gallery', subtitle: 'Visual / Diagram Gallery' }),
+          },
+        }),
+      ],
+    }),
+    defineField({
+      name: 'closingNote',
+      title: 'Closing Statement',
+      type: 'text',
+      rows: 2,
+    }),
+  ],
+  orderings: [
+    {
+      title: 'Display Order',
+      name: 'orderAsc',
+      by: [{ field: 'order', direction: 'asc' }],
+    },
+  ],
+  preview: {
+    select: {
+      title: 'title',
+      subtitle: 'subtitle',
+      media: 'cardImage',
+    },
+  },
+})

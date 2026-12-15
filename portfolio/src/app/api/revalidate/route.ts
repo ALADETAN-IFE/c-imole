@@ -10,8 +10,29 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ message: "Invalid secret" }, { status: 401 });
   }
 
-  revalidateTag("projects", "max");
-  revalidatePath("/");
+  let slug: string | undefined;
+  try {
+    const body = await req.json();
+    if (typeof body?.slug === "string") {
+      slug = body.slug;
+    } else if (typeof body?.slug?.current === "string") {
+      slug = body.slug.current;
+    }
+  } catch {
+    // Empty or non-JSON webhook body is valid
+  }
 
-  return NextResponse.json({ revalidated: true, now: Date.now() });
+  revalidateTag("projects", "max");
+  if (slug) {
+    revalidateTag(`project-${slug}`, "max");
+    revalidatePath(`/projects/${slug}`);
+  }
+  revalidatePath("/");
+  revalidatePath("/projects/[slug]", "page");
+
+  return NextResponse.json({
+    revalidated: true,
+    slug: slug ?? null,
+    now: Date.now(),
+  });
 }
