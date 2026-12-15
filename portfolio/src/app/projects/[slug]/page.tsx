@@ -1,9 +1,9 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { Footer } from "@/components/ui/footer";
 import CaseStudyRenderer from "@/components/sections/project_detail/CaseStudyRenderer";
 import {
   FALLBACK_PROJECTS,
@@ -39,9 +39,11 @@ export async function generateMetadata({
   };
 }
 
-export default async function ProjectDetailPage({
+async function ProjectDetailContent({
   params,
-}: PageProps<"/projects/[slug]">) {
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const project =
     (await getSanityProjectBySlug(slug)) ?? getFallbackProjectBySlug(slug);
@@ -59,6 +61,7 @@ export default async function ProjectDetailPage({
     project.heroImageUrl || project.cardImageUrl,
     1600,
   );
+  const isPhoneShowcase = slug === "foodie-fi" || slug === "class-sync";
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -71,20 +74,17 @@ export default async function ProjectDetailPage({
             className="absolute left-0 inline-flex items-center gap-2 rounded-md p-2 text-text transition-colors hover:bg-surface hover:text-primary"
           >
             <ArrowLeft className="h-6 w-6" />
-            <span className="hidden text-[16px] font-medium sm:inline">
-              Back
-            </span>
           </Link>
 
           <div className="px-10 text-center">
             <h1
-              className="text-[36px] font-semibold tracking-tight uppercase sm:text-[56px] md:text-[72px] lg:text-[96px]"
+              className="text-[36px] leading-none font-medium tracking-tight uppercase sm:text-[60px] md:text-[84px] lg:text-[110px]"
               style={{ color: accentColor }}
             >
               {project.title}
             </h1>
             {project.subtitle && (
-              <p className="mt-1 text-[18px] font-bold text-text sm:text-[24px] md:text-[32px]">
+              <p className="mt-2 text-[18px] font-bold text-text sm:text-[24px] md:text-[34px]">
                 {project.subtitle}
               </p>
             )}
@@ -94,17 +94,30 @@ export default async function ProjectDetailPage({
 
       {/* Hero Mockup */}
       {heroSrc && (
-        <div className="mx-auto mt-8 w-full max-w-[1440px] px-0 md:mt-12 md:px-12 lg:px-section-x">
-          <div className="relative aspect-[16/9] max-h-[680px] w-full overflow-hidden bg-muted/30 md:rounded-xl md:shadow-card">
-            <Image
-              src={heroSrc}
-              alt={`${project.title} case study hero`}
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 1232px"
-              className="object-cover"
-            />
-          </div>
+        <div className="mx-auto mt-8 w-full max-w-[1440px] md:mt-12">
+          {isPhoneShowcase ? (
+            <div className="relative mx-auto h-[320px] w-full max-w-[780px] sm:h-[440px] md:h-[540px]">
+              <Image
+                src={heroSrc}
+                alt={`${project.title} case study hero`}
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 780px"
+                className="object-contain"
+              />
+            </div>
+          ) : (
+            <div className="relative h-[280px] w-full overflow-hidden sm:h-[440px] md:h-[580px] lg:h-[714px]">
+              <Image
+                src={heroSrc}
+                alt={`${project.title} case study hero`}
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover"
+              />
+            </div>
+          )}
         </div>
       )}
 
@@ -131,15 +144,30 @@ export default async function ProjectDetailPage({
 
         {project.closingNote && (
           <p
-            className="text-[18px] font-semibold leading-relaxed md:text-[22px]"
+            className="text-[18px] font-semibold leading-relaxed md:text-[20px]"
             style={{ color: accentColor }}
           >
             {project.closingNote}
           </p>
         )}
       </main>
-
-      <Footer />
     </div>
+  );
+}
+
+export default function ProjectDetailPage({
+  params,
+}: PageProps<"/projects/[slug]">) {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen animate-pulse bg-background px-6 py-16 md:px-12 lg:px-section-x">
+          <div className="mx-auto h-16 w-72 rounded bg-muted" />
+          <div className="mx-auto mt-10 h-[420px] max-w-[1232px] rounded bg-muted/60" />
+        </div>
+      }
+    >
+      <ProjectDetailContent params={params} />
+    </Suspense>
   );
 }
