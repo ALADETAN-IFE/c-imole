@@ -39,8 +39,20 @@ export const projectType = defineType({
       name: 'accentColor',
       title: 'Accent Color (Hex)',
       type: 'string',
-      description: 'Hex color for case study headings and highlights (e.g. #008751, #00555A, #F57C00, #1565C0).',
+      description: 'Primary hex color for case study headings and highlights (e.g. #008751, #00555A, #F14926, #00518A).',
       initialValue: '#00555A',
+    }),
+    defineField({
+      name: 'secondaryColor',
+      title: 'Secondary Accent Color (Hex)',
+      type: 'string',
+      description: 'Optional hex color for callouts and Design Process connectors (defaults to Accent Color).',
+    }),
+    defineField({
+      name: 'bulletColor',
+      title: 'Bullet Dot Color (Hex)',
+      type: 'string',
+      description: 'Optional hex color for bullet list dots (defaults to Secondary Accent or Accent Color).',
     }),
     defineField({
       name: 'cardImage',
@@ -88,6 +100,19 @@ export const projectType = defineType({
           fields: [
             defineField({ name: 'heading', title: 'Heading', type: 'string', validation: (r) => r.required() }),
             defineField({
+              name: 'headingVariant',
+              title: 'Heading Color Style',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Accent Color', value: 'accent' },
+                  { title: 'Neutral Dark (#172426)', value: 'neutral' },
+                ],
+                layout: 'radio',
+              },
+              initialValue: 'accent',
+            }),
+            defineField({
               name: 'paragraphs',
               title: 'Paragraphs',
               type: 'array',
@@ -112,7 +137,34 @@ export const projectType = defineType({
           type: 'object',
           fields: [
             defineField({ name: 'heading', title: 'Heading', type: 'string', validation: (r) => r.required() }),
-            defineField({ name: 'intro', title: 'Intro Text (Optional)', type: 'text', rows: 2 }),
+            defineField({
+              name: 'headingVariant',
+              title: 'Heading Color Style',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Accent Color', value: 'accent' },
+                  { title: 'Neutral Dark (#172426)', value: 'neutral' },
+                ],
+                layout: 'radio',
+              },
+              initialValue: 'accent',
+            }),
+            defineField({
+              name: 'textSize',
+              title: 'Text Size',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Default (28px-30px)', value: 'default' },
+                  { title: 'Compact (22px)', value: 'compact' },
+                ],
+                layout: 'radio',
+              },
+              initialValue: 'default',
+            }),
+            defineField({ name: 'intro', title: 'Intro Text (Optional)', type: 'text', rows: 3 }),
+            defineField({ name: 'listLead', title: 'List Lead-in Line (Optional)', type: 'string' }),
             defineField({
               name: 'items',
               title: 'Bullet Items',
@@ -195,6 +247,19 @@ export const projectType = defineType({
           fields: [
             defineField({ name: 'heading', title: 'Heading', type: 'string', initialValue: 'Design Process' }),
             defineField({
+              name: 'headingVariant',
+              title: 'Heading Color Style',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Accent Color', value: 'accent' },
+                  { title: 'Neutral Dark (#172426)', value: 'neutral' },
+                ],
+                layout: 'radio',
+              },
+              initialValue: 'neutral',
+            }),
+            defineField({
               name: 'steps',
               title: 'Process Steps',
               type: 'array',
@@ -213,6 +278,19 @@ export const projectType = defineType({
           type: 'object',
           fields: [
             defineField({ name: 'heading', title: 'Heading', type: 'string', validation: (r) => r.required() }),
+            defineField({
+              name: 'headingVariant',
+              title: 'Heading Color Style',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Accent Color', value: 'accent' },
+                  { title: 'Neutral Dark (#172426)', value: 'neutral' },
+                ],
+                layout: 'radio',
+              },
+              initialValue: 'accent',
+            }),
             defineField({ name: 'intro', title: 'Intro Text (Optional)', type: 'text', rows: 2 }),
             defineField({
               name: 'items',
@@ -269,8 +347,27 @@ export const projectType = defineType({
           type: 'object',
           fields: [
             defineField({ name: 'heading', title: 'Heading', type: 'string', validation: (r) => r.required() }),
+            defineField({
+              name: 'headingVariant',
+              title: 'Heading Color Style',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Accent Color', value: 'accent' },
+                  { title: 'Neutral Dark (#172426)', value: 'neutral' },
+                ],
+                layout: 'radio',
+              },
+              initialValue: 'accent',
+            }),
             defineField({ name: 'intro', title: 'Intro Text (Optional)', type: 'text', rows: 2 }),
             defineField({ name: 'caption', title: 'Footer Caption (Optional)', type: 'text', rows: 2 }),
+            defineField({
+              name: 'fullWidth',
+              title: 'Full Width (Same Width as Hero)',
+              type: 'boolean',
+              initialValue: false,
+            }),
             defineField({
               name: 'layout',
               title: 'Grid Layout',
@@ -279,7 +376,7 @@ export const projectType = defineType({
                 list: [
                   { title: 'Single Full-Width', value: 'single' },
                   { title: '2-Column Grid', value: 'grid-2' },
-                  { title: '3-Column Grid', value: 'grid-3' },
+                  { title: '3-Column Mixed Wireframes', value: 'grid-3' },
                 ],
                 layout: 'radio',
               },
