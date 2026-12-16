@@ -122,33 +122,39 @@ async function ProjectDetailContent({
       )}
 
       {/* Modular Case Study Sections */}
-      <main className="mx-auto flex w-full max-w-[1440px] flex-col gap-16 px-6 py-16 sm:px-8 md:px-12 md:py-24 lg:px-section-x">
+      <main className="flex w-full flex-col gap-16 py-16 md:gap-[104px] md:py-24">
         {project.sections && project.sections.length > 0 ? (
           <CaseStudyRenderer
             sections={project.sections}
             accentColor={accentColor}
+            secondaryColor={project.secondaryColor}
+            bulletColor={project.bulletColor}
           />
         ) : (
-          <section className="flex flex-col gap-4">
-            <h2
-              className="text-[28px] font-bold md:text-[36px]"
-              style={{ color: accentColor }}
-            >
-              Overview
-            </h2>
-            <p className="text-[18px] leading-relaxed text-text md:text-[22px]">
-              {project.summary}
-            </p>
+          <section className="mx-auto w-full max-w-[1440px] px-6 sm:px-8 md:px-12 lg:px-section-x">
+            <div className="flex flex-col gap-5 md:gap-[30px]">
+              <h2
+                className="text-[28px] font-bold leading-[1.2] md:text-[36px] lg:text-[40px]"
+                style={{ color: accentColor }}
+              >
+                Overview
+              </h2>
+              <p className="text-[18px] leading-[1.28] text-text md:text-[24px] lg:text-[30px]">
+                {project.summary}
+              </p>
+            </div>
           </section>
         )}
 
         {project.closingNote && (
-          <p
-            className="text-[18px] font-semibold leading-relaxed md:text-[20px]"
-            style={{ color: accentColor }}
-          >
-            {project.closingNote}
-          </p>
+          <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-8 md:px-12 lg:px-section-x">
+            <p
+              className="text-[18px] font-semibold leading-[1.3] md:text-[20px]"
+              style={{ color: accentColor }}
+            >
+              {project.closingNote}
+            </p>
+          </div>
         )}
       </main>
     </div>
