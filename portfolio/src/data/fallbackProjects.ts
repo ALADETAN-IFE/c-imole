@@ -9,6 +9,8 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
     summary:
       "VoyVista is a Nigeria tourism platform designed to help people discover cultural sites, adventurous destinations and unique travel experiences across Nigeria. It is a digital tourism platform connecting travelers with Nigeria's destinations, culture and experiences.",
     accentColor: "#008751",
+    secondaryColor: "#00555A",
+    bulletColor: "#003F43",
     cardImageUrl: "/assets/portfolio/voyvista-mockup.png",
     heroImageUrl: "/assets/case-studies/voyvista/hero.png",
     imagePosition: "right",
@@ -29,7 +31,7 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         _type: "richTextSection",
         heading: "Challenge",
         paragraphs: [
-          "Planning a trip can involve searching across multiple platforms for destinations, attractions, experiences, and useful travel information. This can make the process feel overwhelming, time consuming, and disconnected.",
+          "Planning a trip can involve searching across multiple platforms for destinations, attractions, experiences, and useful travel information. This can make the process feel overwhelming, time consuming, Disconnected.",
         ],
         callout:
           "Our challenge was to create a travel experience that brings discovery and planning together in a clear and engaging way.",
@@ -45,7 +47,7 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         _type: "bulletListSection",
         heading: "Research",
         intro:
-          "We conducted research to understand how people discover destinations and what influences their travel decisions. We focused on questions such as:",
+          "We conducted research to understand how people discover destinations and what influences their travel decisions.\nWe focused on questions such as:",
         items: [
           "What information do travelers look for before choosing a destination?",
           "What makes a travel website trustworthy?",
@@ -73,6 +75,7 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         _key: "voyvista-tools",
         _type: "toolsBannerSection",
         heading: "Tools",
+        headingVariant: "neutral",
         tools: [{ name: "Figma" }, { name: "Google Forms" }],
       },
       {
@@ -81,11 +84,17 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         heading: "User Needs",
         intro: "From the research, we identified five major needs:",
         items: [
-          { title: "Discover", description: "Visually inspiring destination discovery." },
-          { title: "Explore", description: "Easy ways to explore culture, food, and activities." },
-          { title: "Trust", description: "Clear, reliable, and well-structured information." },
-          { title: "Plan", description: "Simple trip organization without unnecessary complexity." },
-          { title: "Act", description: "Direct access to booking, contact, and next-step planning." },
+          { title: "Discover", description: "Find interesting destinations easily" },
+          { title: "Explore", description: "See what each destination has to offer." },
+          { title: "Trust", description: "Access reliable and useful information." },
+          {
+            title: "Plan",
+            description: "Organize activities and travel details without unnecessary complexity.",
+          },
+          {
+            title: "Act",
+            description: "Quickly access the information or service needed to continue planning.",
+          },
         ],
       },
       {
@@ -93,27 +102,46 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         _type: "visualGallerySection",
         heading: "Information Architecture",
         intro:
-          "We organized VoyVista around the main things travelers need when planning a trip.",
+          "We organized VoyVista around the main things travelers need when planning a trip",
+        fullWidth: true,
         layout: "single",
-        images: [{ imageUrl: "/assets/case-studies/voyvista/ia.png" }],
-        caption:
-          "The flow was designed to minimize unnecessary navigation and allow users to move naturally from inspiration to information to action.",
+        images: [
+          {
+            imageUrl: "/assets/case-studies/voyvista/ia.png",
+            width: 1440,
+            height: 1472,
+          },
+        ],
       },
       {
         _key: "voyvista-process",
         _type: "designProcessSection",
         heading: "Design Process",
+        headingVariant: "neutral",
         steps: ["Empathize", "Define", "Ideate", "Prototype", "Test"],
       },
       {
         _key: "voyvista-wireframes",
         _type: "visualGallerySection",
         heading: "Wireframes",
+        headingVariant: "neutral",
         layout: "grid-3",
         images: [
-          { imageUrl: "/assets/case-studies/voyvista/wireframe-2.png", caption: "Sign Up" },
-          { imageUrl: "/assets/case-studies/voyvista/wireframe-1.png", caption: "Landing Page" },
-          { imageUrl: "/assets/case-studies/voyvista/wireframe-3.png", caption: "Destination Info" },
+          {
+            imageUrl: "/assets/case-studies/voyvista/wireframe-2.png",
+            width: 1440,
+            height: 1328,
+          },
+          {
+            imageUrl: "/assets/case-studies/voyvista/wireframe-1.png",
+            width: 1008,
+            height: 4096,
+          },
+          {
+            imageUrl: "/assets/case-studies/voyvista/wireframe-3.png",
+            width: 1232,
+            height: 992,
+          },
         ],
       },
       {
@@ -130,7 +158,7 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
             description: "Access important information about a selected destination.",
           },
           {
-            title: "Experiences",
+            title: "Experience",
             description: "Discover activities, attractions, culture, food, and other things to do.",
           },
           {
@@ -147,8 +175,11 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         _key: "voyvista-learned",
         _type: "bulletListSection",
         heading: "What I Learned",
+        headingVariant: "neutral",
+        textSize: "compact",
         intro:
           "Working on VoyVista helped me understand that good travel products are not only about making screens visually attractive, the experience needs to balance inspiration with information.",
+        listLead: "I also learned the importance of:",
         items: [
           "Designing around real users needs",
           "Creating clear information architecture",
@@ -160,16 +191,16 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
       },
     ],
     closingNote:
-      'VoyVista is designed to make travel discovery feel less overwhelming and more inspiring. Helping travelers move from "Where should I go?" to "I\'m ready to explore."',
+      'VoyVista is designed to make travel discovery feel less overwhelming and more inspiring. Helping travelers move from “Where should I go?” to “I’m ready to explore.”',
   },
   {
     _id: "project-elisha-global-logistic",
-    title: "ELISHA GLOBAL LOGISTIC",
+    title: "ELISHA GLOBAL LOGISTICS",
     slug: "elisha-global-logistic",
-    subtitle: "Reliable Pickup & Delivery",
+    subtitle: "RELIABLE PICKUP & DELIVERY",
     summary:
       "A logistics management web application designed to help businesses track and manage the movement of documents, raw food items, and other goods from dispatch to delivery.",
-    accentColor: "#1565C0",
+    accentColor: "#00518A",
     cardImageUrl: "/assets/portfolio/elisha-mockup.png",
     heroImageUrl: "/assets/case-studies/elisha/hero.png",
     imagePosition: "left",
@@ -197,8 +228,9 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         heading: "Overview",
         paragraphs: [
           "Elisha Global Logistics is a logistics management web application designed to simplify the movement of documents, raw food items, and other goods within Lagos, Nigeria. The platform provides businesses and individuals with an efficient way to schedule deliveries, manage dispatch operations, monitor delivery progress, and coordinate with dispatch riders.",
-          "As part of a three-designer team, I led the UX research, structured the design process, defined the user experience, and ensured the platform met the needs of businesses and individuals managing local deliveries within Lagos, Nigeria.",
         ],
+        callout:
+          "As part of a three-designer team, I led the UX research, structured the design process, defined the user experience, and ensured the platform met the needs of businesses and individuals managing local deliveries within Lagos, Nigeria.",
       },
       {
         _key: "elisha-goals",
@@ -212,20 +244,20 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         _key: "elisha-audience",
         _type: "audienceBannerSection",
         heading: "Target Audience",
-        audiences: ["Small & Medium Businesses", "Individuals", "Dispatch Riders"],
+        audiences: ["Small and Medium Businesses", "Individuals", "Dispatch Riders"],
       },
       {
         _key: "elisha-research",
         _type: "bulletListSection",
         heading: "User Research",
         intro:
-          "The purpose of the research was to understand how individuals and businesses in Lagos manage local deliveries, the difficulties they encounter, and the solutions they expect from a logistics management platform.",
+          "The user research phase focused on understanding how individuals and businesses in Lagos manage local deliveries, the difficulties they encounter, and the features they expect from a logistics management platform.",
         items: [
-          "How do you currently manage local deliveries within Lagos?",
+          "How do you currently arrange local deliveries within Lagos?",
           "What challenges do you experience when booking delivery services?",
           "How do you track active orders?",
           "What factors influence your trust in a logistics service?",
-          "What features would make an ideal delivery management system?",
+          "What features would make order & delivery management easier?",
         ],
       },
       {
@@ -233,22 +265,24 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         _type: "bulletListSection",
         heading: "Research Findings",
         items: [
-          "Users want clarity on where their goods are and when they will likely arrive.",
+          "Users want to know where their goods are and when they are likely to arrive.",
           "Users often need to contact dispatch riders directly to obtain delivery information.",
-          "Managing multiple deliveries manually creates stress for businesses.",
-          "Delayed deliveries and lack of tracking significantly hurt delivery experiences.",
+          "Managing multiple deliveries manually can be stressful for businesses.",
+          "Unpredictable travel times within Lagos affect delivery expectations.",
         ],
       },
       {
         _key: "elisha-tools",
         _type: "toolsBannerSection",
         heading: "Tools",
+        headingVariant: "accent",
         tools: [{ name: "Figma" }, { name: "Google Forms" }],
       },
       {
         _key: "elisha-process",
         _type: "designProcessSection",
         heading: "Design Process",
+        headingVariant: "accent",
         steps: ["Empathize", "Define", "Ideate", "Prototype", "Test"],
       },
       {
@@ -257,12 +291,12 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         heading: "Wireframes",
         layout: "grid-2",
         images: [
-          { imageUrl: "/assets/case-studies/elisha/wireframe-1.png" },
-          { imageUrl: "/assets/case-studies/elisha/wireframe-2.png" },
-          { imageUrl: "/assets/case-studies/elisha/wireframe-3.png" },
-          { imageUrl: "/assets/case-studies/elisha/wireframe-4.png" },
-          { imageUrl: "/assets/case-studies/elisha/wireframe-5.png" },
-          { imageUrl: "/assets/case-studies/elisha/wireframe-6.png" },
+          { imageUrl: "/assets/case-studies/elisha/wireframe-1.png", width: 1440, height: 1340 },
+          { imageUrl: "/assets/case-studies/elisha/wireframe-2.png", width: 1440, height: 1202 },
+          { imageUrl: "/assets/case-studies/elisha/wireframe-3.png", width: 1440, height: 1202 },
+          { imageUrl: "/assets/case-studies/elisha/wireframe-4.png", width: 1440, height: 1202 },
+          { imageUrl: "/assets/case-studies/elisha/wireframe-5.png", width: 1440, height: 1024 },
+          { imageUrl: "/assets/case-studies/elisha/wireframe-6.png", width: 1440, height: 1340 },
         ],
       },
       {
@@ -361,12 +395,14 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         _key: "class-sync-tools",
         _type: "toolsBannerSection",
         heading: "Tools",
+        headingVariant: "accent",
         tools: [{ name: "Figma" }, { name: "Google Forms" }],
       },
       {
         _key: "class-sync-process",
         _type: "designProcessSection",
         heading: "Design Process",
+        headingVariant: "accent",
         steps: ["Empathize", "Define", "Ideate", "Prototype", "Test"],
       },
       {
@@ -374,7 +410,13 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         _type: "visualGallerySection",
         heading: "Wireframes",
         layout: "single",
-        images: [{ imageUrl: "/assets/case-studies/class-sync/wireframes.png" }],
+        images: [
+          {
+            imageUrl: "/assets/case-studies/class-sync/wireframes.png",
+            width: 1156,
+            height: 1214,
+          },
+        ],
       },
       {
         _key: "class-sync-features",
@@ -403,8 +445,15 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         _key: "class-sync-ia",
         _type: "visualGallerySection",
         heading: "Information Architecture",
+        fullWidth: true,
         layout: "single",
-        images: [{ imageUrl: "/assets/case-studies/class-sync/ia.png" }],
+        images: [
+          {
+            imageUrl: "/assets/case-studies/class-sync/ia.png",
+            width: 1327,
+            height: 799,
+          },
+        ],
       },
     ],
     closingNote:
@@ -414,10 +463,10 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
     _id: "project-foodie-fi",
     title: "FOODIE-FI",
     slug: "foodie-fi",
-    subtitle: "CRAVE, TAP, EAT",
+    subtitle: "CRAVE. TAP. EAT",
     summary:
       "A mobile food app that helps users discover local restaurants, order their favorite meals, and track deliveries in real time.",
-    accentColor: "#F57C00",
+    accentColor: "#F14926",
     cardImageUrl: "/assets/portfolio/foodie-fi-mockup.png",
     heroImageUrl: "/assets/case-studies/foodie-fi/hero.png",
     imagePosition: "left",
@@ -444,7 +493,13 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         _type: "visualGallerySection",
         heading: "Our Initiative",
         layout: "single",
-        images: [{ imageUrl: "/assets/case-studies/foodie-fi/initiative.png" }],
+        images: [
+          {
+            imageUrl: "/assets/case-studies/foodie-fi/initiative.png",
+            width: 1232,
+            height: 711,
+          },
+        ],
       },
       {
         _key: "foodie-goals",
@@ -458,6 +513,7 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         _key: "foodie-tools",
         _type: "toolsBannerSection",
         heading: "Tools",
+        headingVariant: "accent",
         tools: [{ name: "Figma" }, { name: "Google Forms" }],
       },
       {
@@ -465,21 +521,24 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         _type: "bulletListSection",
         heading: "User Research",
         intro:
-          "We interviewed everyday food-delivery users to understand what drives trust and speed when ordering meals:",
+          "The user research phase focused on understanding how people discover local restaurants, order meals online, and track food deliveries.\nThe objective was to identify users' pain points, expectations, and behaviors to design a convenient and reliable food ordering experience.",
         items: [
           "How do you currently discover local restaurants?",
-          "What frustrates you most when ordering food online?",
-          "What helps you decide between two restaurants?",
-          "How important is live order tracking after checkout?",
+          "What challenges do you experience when ordering food online?",
+          "What factors influence your choice of restaurant?",
+          "How important is real-time delivery tracking to you?",
+          "What would make you trust a food delivery app?",
+          "What features would improve your food-ordering experience?",
         ],
-        calloutTitle: "Research Takeaway",
+        calloutTitle: "Research takeaway",
         calloutBody:
-          "Users need a food-ordering experience that is convenient, transparent, and reliable. Foodie-Fi prioritizes restaurant discovery, clear food information, streamlined checkout, and real-time delivery tracking.",
+          "Users need a food-ordering experience that is convenient, transparent, and reliable. Foodie-Fi should prioritize restaurant discovery, clear food information, streamlined checkout, and real-time delivery tracking.",
       },
       {
         _key: "foodie-process",
         _type: "designProcessSection",
         heading: "Design Process",
+        headingVariant: "accent",
         steps: ["Empathize", "Define", "Ideate", "Prototype", "Test"],
       },
       {
@@ -487,7 +546,13 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         _type: "visualGallerySection",
         heading: "Wireframes",
         layout: "single",
-        images: [{ imageUrl: "/assets/case-studies/foodie-fi/wireframes.png" }],
+        images: [
+          {
+            imageUrl: "/assets/case-studies/foodie-fi/wireframes.png",
+            width: 1080,
+            height: 1080,
+          },
+        ],
       },
       {
         _key: "foodie-features",
@@ -520,8 +585,15 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         _key: "foodie-flow",
         _type: "visualGallerySection",
         heading: "User Flow Chart",
+        fullWidth: true,
         layout: "single",
-        images: [{ imageUrl: "/assets/case-studies/foodie-fi/user-flow.png" }],
+        images: [
+          {
+            imageUrl: "/assets/case-studies/foodie-fi/user-flow.png",
+            width: 1440,
+            height: 1935,
+          },
+        ],
       },
     ],
     closingNote:
