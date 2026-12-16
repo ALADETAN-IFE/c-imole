@@ -38,10 +38,13 @@ export function resolveImageUrl(
   return fallbackPath;
 }
 
+export type HeadingVariant = "accent" | "neutral";
+
 export type RichTextSection = {
   _key?: string;
   _type: "richTextSection";
   heading: string;
+  headingVariant?: HeadingVariant;
   paragraphs: string[];
   callout?: string;
 };
@@ -50,7 +53,10 @@ export type BulletListSection = {
   _key?: string;
   _type: "bulletListSection";
   heading: string;
+  headingVariant?: HeadingVariant;
+  textSize?: "default" | "compact";
   intro?: string;
+  listLead?: string;
   items: string[];
   calloutTitle?: string;
   calloutBody?: string;
@@ -67,6 +73,7 @@ export type ToolsBannerSection = {
   _key?: string;
   _type: "toolsBannerSection";
   heading?: string;
+  headingVariant?: HeadingVariant;
   tools: {
     _key?: string;
     name: string;
@@ -88,6 +95,7 @@ export type DesignProcessSection = {
   _key?: string;
   _type: "designProcessSection";
   heading?: string;
+  headingVariant?: HeadingVariant;
   steps: string[];
 };
 
@@ -95,6 +103,7 @@ export type TitledItemsSection = {
   _key?: string;
   _type: "titledItemsSection";
   heading: string;
+  headingVariant?: HeadingVariant;
   intro?: string;
   items: {
     _key?: string;
@@ -107,6 +116,7 @@ export type FeatureShowcaseSection = {
   _key?: string;
   _type: "featureShowcaseSection";
   heading?: string;
+  headingVariant?: HeadingVariant;
   features: {
     _key?: string;
     title: string;
@@ -116,19 +126,29 @@ export type FeatureShowcaseSection = {
   }[];
 };
 
+export type VisualGalleryImage = {
+  _key?: string;
+  image?: unknown;
+  imageUrl?: string;
+  caption?: string;
+  width?: number;
+  height?: number;
+  dimensions?: {
+    width?: number;
+    height?: number;
+  };
+};
+
 export type VisualGallerySection = {
   _key?: string;
   _type: "visualGallerySection";
   heading: string;
+  headingVariant?: HeadingVariant;
   intro?: string;
   caption?: string;
+  fullWidth?: boolean;
   layout?: "single" | "grid-2" | "grid-3";
-  images: {
-    _key?: string;
-    image?: unknown;
-    imageUrl?: string;
-    caption?: string;
-  }[];
+  images: VisualGalleryImage[];
 };
 
 export type CaseStudySection =
@@ -149,6 +169,8 @@ export type SanityProject = {
   subtitle?: string;
   summary: string;
   accentColor?: string;
+  secondaryColor?: string;
+  bulletColor?: string;
   cardImage?: unknown;
   cardImageUrl?: string;
   heroImage?: unknown;
@@ -179,6 +201,8 @@ const PROJECT_BY_SLUG_QUERY = `*[_type == "project" && slug.current == $slug][0]
   subtitle,
   summary,
   accentColor,
+  secondaryColor,
+  bulletColor,
   cardImage,
   "cardImageUrl": cardImage.asset->url,
   heroImage,
@@ -210,7 +234,8 @@ const PROJECT_BY_SLUG_QUERY = `*[_type == "project" && slug.current == $slug][0]
       ...,
       images[] {
         ...,
-        "imageUrl": image.asset->url
+        "imageUrl": image.asset->url,
+        "dimensions": image.asset->metadata.dimensions
       }
     }
   }
@@ -230,7 +255,7 @@ export async function getSanityProjects(): Promise<SanityProject[]> {
     const projects = await sanityClient.fetch<SanityProject[]>(PROJECTS_QUERY);
     return Array.isArray(projects) ? projects : [];
   } catch (error) {
-    console.error("Failed to fetch projects from Sanity:", error);
+    console.warn("Sanity projects unavailable, using fallback data:", error);
     return [];
   }
 }
@@ -252,7 +277,7 @@ export async function getSanityProjectBySlug(
     );
     return project ?? null;
   } catch (error) {
-    console.error(`Failed to fetch project "${slug}" from Sanity:`, error);
+    console.warn(`Sanity project "${slug}" unavailable, using fallback data:`, error);
     return null;
   }
 }
