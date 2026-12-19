@@ -350,7 +350,7 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
       },
     ],
     closingNote:
-      "Designing the Elisha Global Logistics web application focused on solving real logistics challenges in Lagos, Nigeria by improving visibility, dispatch coordination, and delivery tracking.",
+      "Working on the Elisha Global Logistics web application was a valuable opportunity to create a practical solution to everyday logistics challenges. As the design lead, I focused on designing a user-friendly platform that simplifies the movement of documents, raw food items, and other goods within Lagos, Nigeria. Through research, planning, and design, I aimed to improve tracking, communication, and delivery management. This project strengthened my understanding of how thoughtful design can solve real world problems and create a better experience for both businesses and customers."  
   },
   {
     _id: "project-class-sync",
