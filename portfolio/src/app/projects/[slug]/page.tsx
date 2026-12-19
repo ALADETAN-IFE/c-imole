@@ -78,13 +78,13 @@ async function ProjectDetailContent({
 
           <div className="px-10 text-center">
             <h1
-              className="text-[36px] leading-none font-medium tracking-tight uppercase sm:text-[60px] md:text-[84px] lg:text-[110px]"
+              className="text-[32px] leading-none font-medium tracking-tight uppercase sm:text-[48px] md:text-[64px] lg:text-[76px]"
               style={{ color: accentColor }}
             >
               {project.title}
             </h1>
             {project.subtitle && (
-              <p className="mt-2 text-[18px] font-bold text-text sm:text-[24px] md:text-[34px]">
+              <p className="mt-2 text-[16px] font-bold text-text sm:text-[20px] md:text-[26px]">
                 {project.subtitle}
               </p>
             )}
@@ -122,7 +122,7 @@ async function ProjectDetailContent({
       )}
 
       {/* Modular Case Study Sections */}
-      <main className="flex w-full flex-col gap-16 py-16 md:gap-[104px] md:py-24">
+      <main className="flex w-full flex-col gap-12 py-12 md:gap-[80px] md:py-20">
         {project.sections && project.sections.length > 0 ? (
           <CaseStudyRenderer
             sections={project.sections}
@@ -132,14 +132,14 @@ async function ProjectDetailContent({
           />
         ) : (
           <section className="mx-auto w-full max-w-[1440px] px-6 sm:px-8 md:px-12 lg:px-section-x">
-            <div className="flex flex-col gap-5 md:gap-[30px]">
+            <div className="flex flex-col gap-4 md:gap-[24px]">
               <h2
-                className="text-[28px] font-bold leading-[1.2] md:text-[36px] lg:text-[40px]"
+                className="text-[24px] font-bold leading-[1.2] md:text-[28px] lg:text-[32px]"
                 style={{ color: accentColor }}
               >
                 Overview
               </h2>
-              <p className="text-[18px] leading-[1.28] text-text md:text-[24px] lg:text-[30px]">
+              <p className="text-[16px] leading-[1.35] text-text md:text-[18px] lg:text-[20px]">
                 {project.summary}
               </p>
             </div>
@@ -149,7 +149,7 @@ async function ProjectDetailContent({
         {project.closingNote && (
           <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-8 md:px-12 lg:px-section-x">
             <p
-              className="text-[18px] font-semibold leading-[1.3] md:text-[20px]"
+              className="text-[16px] font-semibold leading-[1.35] md:text-[18px]"
               style={{ color: accentColor }}
             >
               {project.closingNote}

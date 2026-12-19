@@ -69,7 +69,7 @@ export default function CaseStudyRenderer({
   const processLineBg = withAlpha(calloutAccent, "1A");
 
   return (
-    <div className="flex flex-col gap-16 md:gap-[104px]">
+    <div className="flex flex-col gap-12 md:gap-[80px]">
       {sections.map((section, idx) => {
         const key = section._key || `${section._type}-${idx}`;
 
@@ -81,20 +81,20 @@ export default function CaseStudyRenderer({
             );
             return (
               <section key={key} className={SECTION_GUTTER}>
-                <div className="flex flex-col gap-5 md:gap-[30px]">
+                <div className="flex flex-col gap-4 md:gap-[24px]">
                   <h2
-                    className="text-[28px] font-bold leading-[1.2] md:text-[36px] lg:text-[40px]"
+                    className="text-[24px] font-bold leading-[1.2] md:text-[28px] lg:text-[32px]"
                     style={{ color: headingColor }}
                   >
                     {section.heading}
                   </h2>
-                  <div className="flex flex-col gap-0 text-[18px] leading-[1.28] text-text md:text-[24px] lg:text-[30px]">
+                  <div className="flex flex-col gap-0 text-[16px] leading-[1.35] text-text md:text-[18px] lg:text-[20px]">
                     {section.paragraphs?.map((p, pIdx) => (
                       <p key={pIdx}>{p}</p>
                     ))}
                     {section.callout && (
                       <p
-                        className="mt-2 font-medium leading-[1.28]"
+                        className="mt-2 font-medium leading-[1.35]"
                         style={{ color: calloutAccent }}
                       >
                         {section.callout}
@@ -120,7 +120,7 @@ export default function CaseStudyRenderer({
               <section key={key} className={SECTION_GUTTER}>
                 <div className="flex flex-col">
                   <h2
-                    className="text-[28px] font-bold leading-[1.2] md:text-[36px] lg:text-[40px]"
+                    className="text-[24px] font-bold leading-[1.2] md:text-[28px] lg:text-[32px]"
                     style={{ color: headingColor }}
                   >
                     {section.heading}
@@ -128,10 +128,10 @@ export default function CaseStudyRenderer({
 
                   {introLines.length > 0 && (
                     <div
-                      className={`mt-5 flex flex-col gap-0 leading-[1.28] text-text md:mt-[30px] ${
+                      className={`mt-4 flex flex-col gap-0 leading-[1.35] text-text md:mt-[24px] ${
                         isCompact
-                          ? "text-[16px] md:text-[20px] lg:text-[22px]"
-                          : "text-[18px] md:text-[24px] lg:text-[30px]"
+                          ? "text-[15px] md:text-[17px] lg:text-[18px]"
+                          : "text-[16px] md:text-[18px] lg:text-[20px]"
                       }`}
                     >
                       {introLines.map((line, lIdx) => (
@@ -142,10 +142,10 @@ export default function CaseStudyRenderer({
 
                   {section.listLead && (
                     <p
-                      className={`mt-6 leading-[1.28] text-text md:mt-[41px] ${
+                      className={`mt-5 leading-[1.35] text-text md:mt-[32px] ${
                         isCompact
-                          ? "text-[16px] md:text-[20px] lg:text-[22px]"
-                          : "text-[18px] md:text-[22px] lg:text-[26px]"
+                          ? "text-[15px] md:text-[17px] lg:text-[18px]"
+                          : "text-[16px] md:text-[18px] lg:text-[20px]"
                       }`}
                     >
                       {section.listLead}
@@ -153,26 +153,26 @@ export default function CaseStudyRenderer({
                   )}
 
                   <ul
-                    className={`flex flex-col gap-[15px] ${
+                    className={`flex flex-col gap-[12px] ${
                       section.listLead
-                        ? "mt-4 md:mt-[24px]"
+                        ? "mt-4 md:mt-[20px]"
                         : introLines.length > 0
-                          ? "mt-6 md:mt-[41px]"
-                          : "mt-5 md:mt-[30px]"
+                          ? "mt-5 md:mt-[32px]"
+                          : "mt-4 md:mt-[24px]"
                     }`}
                   >
                     {section.items?.map((item, iIdx) => (
                       <li
                         key={iIdx}
-                        className={`flex items-start gap-2 leading-[1.28] ${
+                        className={`flex items-start gap-2.5 leading-[1.35] ${
                           isCompact
-                            ? "text-[16px] text-text/70 md:text-[20px] lg:text-[22px]"
-                            : "text-[17px] text-text md:text-[22px] lg:text-[28px]"
+                            ? "text-[15px] text-text/70 md:text-[17px] lg:text-[18px]"
+                            : "text-[16px] text-text md:text-[18px] lg:text-[20px]"
                         }`}
                       >
                         <span
                           aria-hidden="true"
-                          className="mt-[0.38em] h-[11px] w-[11px] shrink-0 rounded-full md:h-[13px] md:w-[13px]"
+                          className="mt-[0.42em] h-[9px] w-[9px] shrink-0 rounded-full md:h-[10px] md:w-[10px]"
                           style={{ backgroundColor: dotColor }}
                         />
                         <span>{item}</span>
@@ -181,17 +181,17 @@ export default function CaseStudyRenderer({
                   </ul>
 
                   {(section.calloutTitle || section.calloutBody) && (
-                    <div className="mt-8 flex flex-col gap-3 md:mt-[52px] md:gap-[20px]">
+                    <div className="mt-6 flex flex-col gap-2.5 md:mt-[40px] md:gap-[16px]">
                       {section.calloutTitle && (
                         <h3
-                          className="text-[22px] font-medium leading-[1.2] md:text-[28px] lg:text-[30px]"
+                          className="text-[20px] font-medium leading-[1.2] md:text-[22px] lg:text-[24px]"
                           style={{ color: calloutAccent }}
                         >
                           {section.calloutTitle}
                         </h3>
                       )}
                       {section.calloutBody && (
-                        <p className="text-[18px] leading-[1.28] text-text md:text-[22px] lg:text-[26px]">
+                        <p className="text-[16px] leading-[1.35] text-text md:text-[18px] lg:text-[20px]">
                           {section.calloutBody}
                         </p>
                       )}
@@ -205,15 +205,15 @@ export default function CaseStudyRenderer({
           case "audienceBannerSection":
             return (
               <section key={key} className={SECTION_GUTTER}>
-                <div className="flex min-h-[180px] flex-col items-center bg-muted px-6 py-9 text-center md:min-h-[211px] md:px-[37px] md:pt-[41px] md:pb-[40px]">
-                  <h2 className="text-[28px] font-semibold leading-[1.2] text-text md:text-[35px]">
+                <div className="flex min-h-[168px] flex-col items-center bg-muted px-6 py-8 text-center md:min-h-[196px] md:px-[37px] md:pt-[36px] md:pb-[36px]">
+                  <h2 className="text-[24px] font-semibold leading-[1.2] text-text md:text-[30px]">
                     {section.heading}
                   </h2>
-                  <div className="mt-8 flex w-full flex-col items-center gap-4 sm:flex-row sm:justify-between md:mt-[66px]">
+                  <div className="mt-7 flex w-full flex-col items-center gap-4 sm:flex-row sm:justify-between md:mt-[56px]">
                     {section.audiences?.map((audience, aIdx) => (
                       <span
                         key={aIdx}
-                        className="text-[17px] font-medium leading-[1.2] text-text md:text-[18px]"
+                        className="text-[15px] font-medium leading-[1.2] text-text md:text-[16px]"
                       >
                         {audience}
                       </span>
@@ -230,9 +230,9 @@ export default function CaseStudyRenderer({
             );
             return (
               <section key={key} className={SECTION_GUTTER}>
-                <div className="flex min-h-[260px] flex-col items-center justify-center gap-8 bg-muted px-6 py-10 text-center md:min-h-[304px] md:gap-[44px] md:px-12 md:py-[45px]">
+                <div className="flex min-h-[240px] flex-col items-center justify-center gap-7 bg-muted px-6 py-9 text-center md:min-h-[280px] md:gap-[40px] md:px-12 md:py-[40px]">
                   <h2
-                    className="text-[28px] font-semibold leading-[1.2] md:text-[35px]"
+                    className="text-[24px] font-semibold leading-[1.2] md:text-[30px]"
                     style={{ color: headingColor }}
                   >
                     {section.heading || "Tools"}
@@ -283,12 +283,12 @@ export default function CaseStudyRenderer({
                 <div className="grid grid-cols-1 items-center gap-8 bg-muted px-6 py-10 md:grid-cols-2 md:px-12 md:py-12">
                   <div className="flex flex-col gap-4">
                     <h2
-                      className="text-[28px] font-bold leading-[1.2] md:text-[34px]"
+                      className="text-[24px] font-bold leading-[1.2] md:text-[28px]"
                       style={{ color: accentColor }}
                     >
                       {section.heading}
                     </h2>
-                    <p className="text-[18px] leading-[1.28] text-text md:text-[22px]">
+                    <p className="text-[16px] leading-[1.35] text-text md:text-[18px]">
                       {section.body}
                     </p>
                   </div>
@@ -314,14 +314,14 @@ export default function CaseStudyRenderer({
             );
             return (
               <section key={key} className={SECTION_GUTTER}>
-                <div className="flex flex-col gap-10 md:gap-[56px]">
+                <div className="flex flex-col gap-8 md:gap-[48px]">
                   <h2
-                    className="text-[28px] font-bold leading-[1.2] md:text-[36px] lg:text-[40px]"
+                    className="text-[24px] font-bold leading-[1.2] md:text-[28px] lg:text-[32px]"
                     style={{ color: headingColor }}
                   >
                     {section.heading || "Design Process"}
                   </h2>
-                  <div className="mx-auto flex w-full max-w-[944px] flex-col gap-6 md:gap-[64px] lg:gap-[96px]">
+                  <div className="mx-auto flex w-full max-w-[944px] flex-col gap-6 md:gap-[56px] lg:gap-[84px]">
                     {section.steps?.map((step, sIdx) => (
                       <div
                         key={sIdx}
@@ -330,19 +330,19 @@ export default function CaseStudyRenderer({
                           marginLeft: `min(${sIdx * 11}%, 48%)`,
                         }}
                       >
-                        <div className="flex h-[60px] w-[220px] items-center justify-center rounded-[35px] bg-muted/50 px-4 sm:w-[250px] md:h-[72px] md:w-[285px]">
-                          <span className="text-[20px] font-semibold text-text-dark md:text-[28px]">
+                        <div className="flex h-[54px] w-[200px] items-center justify-center rounded-[35px] bg-muted/50 px-4 sm:w-[220px] md:h-[64px] md:w-[250px]">
+                          <span className="text-[18px] font-semibold text-text-dark md:text-[22px]">
                             {step}
                           </span>
                         </div>
                         <span
                           aria-hidden="true"
-                          className="hidden h-[20px] w-[20px] shrink-0 rounded-full sm:inline-block"
+                          className="hidden h-[18px] w-[18px] shrink-0 rounded-full sm:inline-block"
                           style={{ backgroundColor: processDotBg }}
                         />
                         <span
                           aria-hidden="true"
-                          className="hidden h-[3px] w-[100px] rounded-r-[3px] sm:inline-block md:w-[183px]"
+                          className="hidden h-[3px] w-[100px] rounded-r-[3px] sm:inline-block md:w-[175px]"
                           style={{ backgroundColor: processLineBg }}
                         />
                       </div>
@@ -360,28 +360,28 @@ export default function CaseStudyRenderer({
             );
             return (
               <section key={key} className={SECTION_GUTTER}>
-                <div className="flex flex-col gap-5 md:gap-[30px]">
+                <div className="flex flex-col gap-4 md:gap-[24px]">
                   <h2
-                    className="text-[28px] font-bold leading-[1.2] md:text-[36px] lg:text-[40px]"
+                    className="text-[24px] font-bold leading-[1.2] md:text-[28px] lg:text-[32px]"
                     style={{ color: headingColor }}
                   >
                     {section.heading}
                   </h2>
                   {section.intro && (
-                    <p className="text-[18px] leading-[1.28] text-text md:text-[24px] lg:text-[30px]">
+                    <p className="text-[16px] leading-[1.35] text-text md:text-[18px] lg:text-[20px]">
                       {section.intro}
                     </p>
                   )}
-                  <div className="mt-2 flex flex-col gap-6 md:mt-[12px] md:gap-[28px]">
+                  <div className="mt-2 flex flex-col gap-5 md:mt-[8px] md:gap-[24px]">
                     {section.items?.map((item, iIdx) => (
                       <div
                         key={item._key || iIdx}
                         className="flex flex-col gap-1"
                       >
-                        <h3 className="text-[22px] font-semibold leading-[1.2] text-text md:text-[30px]">
+                        <h3 className="text-[20px] font-semibold leading-[1.2] text-text md:text-[24px]">
                           {item.title}
                         </h3>
-                        <p className="text-[17px] leading-[1.28] text-text/75 md:text-[22px] lg:text-[25px]">
+                        <p className="text-[16px] leading-[1.35] text-text/75 md:text-[18px]">
                           {item.description}
                         </p>
                       </div>
@@ -399,14 +399,14 @@ export default function CaseStudyRenderer({
             );
             return (
               <section key={key} className={SECTION_GUTTER}>
-                <div className="flex flex-col gap-10 md:gap-[50px]">
+                <div className="flex flex-col gap-8 md:gap-[44px]">
                   <h2
-                    className="text-[28px] font-bold leading-[1.2] md:text-[36px] lg:text-[40px]"
+                    className="text-[24px] font-bold leading-[1.2] md:text-[28px] lg:text-[32px]"
                     style={{ color: headingColor }}
                   >
                     {section.heading || "Key Features"}
                   </h2>
-                  <div className="flex flex-col gap-14">
+                  <div className="flex flex-col gap-12">
                     {section.features?.map((feat, fIdx) => {
                       const imgSrc = resolveImageUrl(
                         feat.image ?? feat.imageUrl,
@@ -424,10 +424,10 @@ export default function CaseStudyRenderer({
                               reverse ? "md:order-2" : "md:order-1"
                             }`}
                           >
-                            <h3 className="text-[22px] font-semibold leading-[1.2] text-text md:text-[28px]">
+                            <h3 className="text-[20px] font-semibold leading-[1.2] text-text md:text-[24px]">
                               {feat.title}
                             </h3>
-                            <p className="text-[17px] leading-[1.28] text-text/80 md:text-[22px]">
+                            <p className="text-[16px] leading-[1.35] text-text/80 md:text-[18px]">
                               {feat.description}
                             </p>
                           </div>
@@ -479,17 +479,17 @@ export default function CaseStudyRenderer({
                   : "grid-cols-1";
 
             return (
-              <section key={key} className="flex flex-col gap-6 md:gap-[44px]">
+              <section key={key} className="flex flex-col gap-6 md:gap-[36px]">
                 <div className={SECTION_GUTTER}>
-                  <div className="flex flex-col gap-5 md:gap-[30px]">
+                  <div className="flex flex-col gap-4 md:gap-[24px]">
                     <h2
-                      className="text-[28px] font-bold leading-[1.2] md:text-[36px] lg:text-[40px]"
+                      className="text-[24px] font-bold leading-[1.2] md:text-[28px] lg:text-[32px]"
                       style={{ color: headingColor }}
                     >
                       {section.heading}
                     </h2>
                     {section.intro && (
-                      <p className="text-[18px] leading-[1.28] text-text md:text-[24px] lg:text-[30px]">
+                      <p className="text-[16px] leading-[1.35] text-text md:text-[18px] lg:text-[20px]">
                         {section.intro}
                       </p>
                     )}
@@ -538,7 +538,7 @@ export default function CaseStudyRenderer({
                             }`}
                           />
                           {imgItem.caption && (
-                            <figcaption className="mt-3 text-center text-[15px] text-text-muted">
+                            <figcaption className="mt-3 text-center text-[14px] text-text-muted">
                               {imgItem.caption}
                             </figcaption>
                           )}
@@ -551,7 +551,7 @@ export default function CaseStudyRenderer({
                 {section.caption && (
                   <div className={SECTION_GUTTER}>
                     <p
-                      className="text-[16px] font-medium leading-[1.3] md:text-[20px]"
+                      className="text-[15px] font-medium leading-[1.35] md:text-[17px]"
                       style={{ color: calloutAccent }}
                     >
                       {section.caption}
