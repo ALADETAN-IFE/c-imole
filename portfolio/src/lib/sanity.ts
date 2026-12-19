@@ -40,12 +40,21 @@ export function resolveImageUrl(
 
 export type HeadingVariant = "accent" | "neutral" | "custom";
 
+export type TextColorVariant =
+  | "default"
+  | "muted-80"
+  | "muted-70"
+  | "accent"
+  | "custom";
+
 export type RichTextSection = {
   _key?: string;
   _type: "richTextSection";
   heading: string;
   headingVariant?: HeadingVariant;
   paragraphs: string[];
+  textColorVariant?: TextColorVariant;
+  customTextColor?: string;
   emphasisParagraph?: string;
   callout?: string;
 };
@@ -58,6 +67,8 @@ export type BulletListSection = {
   textSize?: "default" | "compact";
   intro?: string;
   listLead?: string;
+  textColorVariant?: TextColorVariant;
+  customTextColor?: string;
   items: string[];
   calloutTitle?: string;
   calloutBody?: string;
@@ -98,6 +109,8 @@ export type DesignProcessSection = {
   _type: "designProcessSection";
   heading?: string;
   headingVariant?: HeadingVariant;
+  textColorVariant?: TextColorVariant;
+  customTextColor?: string;
   steps: string[];
 };
 
@@ -107,6 +120,8 @@ export type TitledItemsSection = {
   heading: string;
   headingVariant?: HeadingVariant;
   intro?: string;
+  textColorVariant?: TextColorVariant;
+  customTextColor?: string;
   items: {
     _key?: string;
     title: string;
@@ -120,6 +135,10 @@ export type FeatureShowcaseSection = {
   heading?: string;
   headingVariant?: HeadingVariant;
   layout?: "right" | "left" | "alternating";
+  titleColorVariant?: TextColorVariant;
+  customTitleColor?: string;
+  descriptionColorVariant?: TextColorVariant;
+  customDescriptionColor?: string;
   features: {
     _key?: string;
     title: string;
@@ -134,6 +153,7 @@ export type VisualGalleryImage = {
   image?: unknown;
   imageUrl?: string;
   caption?: string;
+  verticalAlign?: "top" | "center" | "bottom";
   width?: number;
   height?: number;
   dimensions?: {
@@ -149,6 +169,8 @@ export type VisualGallerySection = {
   headingVariant?: HeadingVariant;
   intro?: string;
   caption?: string;
+  textColorVariant?: TextColorVariant;
+  customTextColor?: string;
   fullWidth?: boolean;
   layout?: "single" | "grid-2" | "grid-3";
   images: VisualGalleryImage[];
@@ -182,6 +204,8 @@ export type SanityProject = {
   order?: number;
   sections?: CaseStudySection[];
   closingNote?: string;
+  closingNoteColorVariant?: TextColorVariant;
+  customClosingNoteColor?: string;
 };
 
 const PROJECTS_QUERY = `*[_type == "project"] | order(order asc, _createdAt desc) {

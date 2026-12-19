@@ -1,5 +1,45 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
 
+const TEXT_COLOR_OPTIONS = [
+  { title: 'Default Dark (#172426)', value: 'default' },
+  { title: 'Muted 80% (#172426cc)', value: 'muted-80' },
+  { title: 'Muted 70% (#172426b3)', value: 'muted-70' },
+  { title: 'Accent Color', value: 'accent' },
+  { title: 'Custom Hex Color', value: 'custom' },
+]
+
+function createTextColorFields(
+  variantFieldName = 'textColorVariant',
+  customFieldName = 'customTextColor',
+  label = 'Text Color',
+  initialValue: 'default' | 'muted-80' | 'muted-70' | 'accent' | 'custom' = 'default',
+) {
+  return [
+    defineField({
+      name: variantFieldName,
+      title: `${label} Style`,
+      type: 'string',
+      options: {
+        list: TEXT_COLOR_OPTIONS,
+        layout: 'radio',
+      },
+      initialValue,
+    }),
+    defineField({
+      name: customFieldName,
+      title: `Custom ${label} Hex`,
+      type: 'string',
+      description: 'Optional hex color (e.g. #172426cc or #00518A) used when Custom Hex Color is selected.',
+      hidden: ({ parent }) => parent?.[variantFieldName] !== 'custom',
+      validation: (r) =>
+        r.custom((val) => {
+          if (!val) return true
+          return /^#[0-9A-Fa-f]{3,8}$/.test(val) || 'Enter a valid hex color (e.g. #172426cc)'
+        }),
+    }),
+  ]
+}
+
 export const projectType = defineType({
   name: 'project',
   title: 'Project',
@@ -119,6 +159,7 @@ export const projectType = defineType({
               of: [{ type: 'text' }],
               validation: (r) => r.required().min(1),
             }),
+            ...createTextColorFields('textColorVariant', 'customTextColor', 'Body Text Color'),
             defineField({
               name: 'emphasisParagraph',
               title: 'Emphasis Paragraph (Dark Neutral, Optional)',
@@ -171,6 +212,7 @@ export const projectType = defineType({
             }),
             defineField({ name: 'intro', title: 'Intro Text (Optional)', type: 'text', rows: 3 }),
             defineField({ name: 'listLead', title: 'List Lead-in Line (Optional)', type: 'string' }),
+            ...createTextColorFields('textColorVariant', 'customTextColor', 'Body Text Color'),
             defineField({
               name: 'items',
               title: 'Bullet Items',
@@ -298,6 +340,7 @@ export const projectType = defineType({
               of: [{ type: 'string' }],
               validation: (r) => r.required().min(1),
             }),
+            ...createTextColorFields('textColorVariant', 'customTextColor', 'Step Label Color'),
           ],
           preview: {
             select: { title: 'heading' },
@@ -324,6 +367,7 @@ export const projectType = defineType({
               initialValue: 'accent',
             }),
             defineField({ name: 'intro', title: 'Intro Text (Optional)', type: 'text', rows: 2 }),
+            ...createTextColorFields('textColorVariant', 'customTextColor', 'Body Text Color'),
             defineField({
               name: 'items',
               title: 'Items',
@@ -365,6 +409,8 @@ export const projectType = defineType({
               },
               initialValue: 'right',
             }),
+            ...createTextColorFields('titleColorVariant', 'customTitleColor', 'Feature Title Color'),
+            ...createTextColorFields('descriptionColorVariant', 'customDescriptionColor', 'Feature Description Color'),
             defineField({
               name: 'features',
               title: 'Features',
@@ -408,6 +454,7 @@ export const projectType = defineType({
             }),
             defineField({ name: 'intro', title: 'Intro Text (Optional)', type: 'text', rows: 2 }),
             defineField({ name: 'caption', title: 'Footer Caption (Optional)', type: 'text', rows: 2 }),
+            ...createTextColorFields('textColorVariant', 'customTextColor', 'Intro & Caption Color'),
             defineField({
               name: 'fullWidth',
               title: 'Full Width (Same Width as Hero)',
@@ -438,6 +485,20 @@ export const projectType = defineType({
                   fields: [
                     defineField({ name: 'image', title: 'Image', type: 'image', options: { hotspot: true }, validation: (r) => r.required() }),
                     defineField({ name: 'caption', title: 'Image Caption (Optional)', type: 'string' }),
+                    defineField({
+                      name: 'verticalAlign',
+                      title: 'Row Vertical Alignment (2-Column Grid)',
+                      type: 'string',
+                      options: {
+                        list: [
+                          { title: 'Top', value: 'top' },
+                          { title: 'Center', value: 'center' },
+                          { title: 'Bottom', value: 'bottom' },
+                        ],
+                        layout: 'radio',
+                      },
+                      initialValue: 'top',
+                    }),
                   ],
                 }),
               ],
@@ -457,6 +518,7 @@ export const projectType = defineType({
       type: 'text',
       rows: 2,
     }),
+    ...createTextColorFields('closingNoteColorVariant', 'customClosingNoteColor', 'Closing Statement Color'),
   ],
   orderings: [
     {
