@@ -96,7 +96,7 @@ async function ProjectDetailContent({
       {heroSrc && (
         <div className="mx-auto mt-8 w-full max-w-[1440px] md:mt-12">
           {isPhoneShowcase ? (
-            <div className="relative mx-auto h-[320px] w-full max-w-[780px] sm:h-[440px] md:h-[540px]">
+            <div className="relative mx-auto h-[320px] w-full sm:h-[440px] md:h-[990px]">
               <Image
                 src={heroSrc}
                 alt={`${project.title} case study hero`}
@@ -122,7 +122,7 @@ async function ProjectDetailContent({
       )}
 
       {/* Modular Case Study Sections */}
-      <main className="flex w-full flex-col gap-12 py-12 md:gap-[80px] md:py-20">
+      <main className={`flex w-full flex-col gap-12 ${isPhoneShowcase ? "pb-12" : "py-12"} md:gap-[80px] ${isPhoneShowcase ? "md:pb-20" : "md:py-20"}`}>
         {project.sections && project.sections.length > 0 ? (
           <CaseStudyRenderer
             sections={project.sections}
