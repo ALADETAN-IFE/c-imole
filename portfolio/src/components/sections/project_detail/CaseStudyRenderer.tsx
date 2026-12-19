@@ -1,5 +1,9 @@
 import Image from "next/image";
-import type { CaseStudySection, HeadingVariant } from "@/lib/sanity";
+import type {
+  CaseStudySection,
+  HeadingVariant,
+  TextColorVariant,
+} from "@/lib/sanity";
 import { resolveImageUrl } from "@/lib/sanity";
 
 interface CaseStudyRendererProps {
@@ -27,6 +31,27 @@ function getHeadingColor(
 ): string {
   if (variant === "custom" && customColor) return customColor;
   return variant === "neutral" ? "#172426" : accentColor;
+}
+
+export function resolveTextColor(
+  variant: TextColorVariant | undefined,
+  accentColor: string,
+  customColor?: string,
+  fallback = "#172426",
+): string {
+  switch (variant) {
+    case "muted-80":
+      return "#172426cc";
+    case "muted-70":
+      return "#172426b3";
+    case "accent":
+      return accentColor;
+    case "custom":
+      return customColor || fallback;
+    case "default":
+    default:
+      return fallback;
+  }
 }
 
 function ToolIcon({ name }: { name: string }) {
@@ -90,7 +115,16 @@ export default function CaseStudyRenderer({
                   >
                     {section.heading}
                   </h2>
-                  <div className="flex flex-col gap-0 text-[16px] leading-[1.35] text-text md:text-[18px] lg:text-[20px]">
+                  <div
+                    className="flex flex-col gap-0 text-[16px] leading-[1.35] md:text-[18px] lg:text-[20px]"
+                    style={{
+                      color: resolveTextColor(
+                        section.textColorVariant,
+                        accentColor,
+                        section.customTextColor,
+                      ),
+                    }}
+                  >
                     {section.paragraphs?.map((p, pIdx) => (
                       <p key={pIdx}>{p}</p>
                     ))}
@@ -135,11 +169,18 @@ export default function CaseStudyRenderer({
 
                   {introLines.length > 0 && (
                     <div
-                      className={`mt-4 flex flex-col gap-0 leading-[1.35] text-text md:mt-[24px] ${
+                      className={`mt-4 flex flex-col gap-0 leading-[1.35] md:mt-[24px] ${
                         isCompact
                           ? "text-[15px] md:text-[17px] lg:text-[18px]"
                           : "text-[16px] md:text-[18px] lg:text-[20px]"
                       }`}
+                      style={{
+                        color: resolveTextColor(
+                          section.textColorVariant,
+                          accentColor,
+                          section.customTextColor,
+                        ),
+                      }}
                     >
                       {introLines.map((line, lIdx) => (
                         <p key={lIdx}>{line}</p>
@@ -149,11 +190,18 @@ export default function CaseStudyRenderer({
 
                   {section.listLead && (
                     <p
-                      className={`mt-5 leading-[1.35] text-text md:mt-[32px] ${
+                      className={`mt-5 leading-[1.35] md:mt-[32px] ${
                         isCompact
                           ? "text-[15px] md:text-[17px] lg:text-[18px]"
                           : "text-[16px] md:text-[18px] lg:text-[20px]"
                       }`}
+                      style={{
+                        color: resolveTextColor(
+                          section.textColorVariant,
+                          accentColor,
+                          section.customTextColor,
+                        ),
+                      }}
                     >
                       {section.listLead}
                     </p>
@@ -173,9 +221,17 @@ export default function CaseStudyRenderer({
                         key={iIdx}
                         className={`flex items-start gap-2.5 leading-[1.35] ${
                           isCompact
-                            ? "text-[15px] text-text/70 md:text-[17px] lg:text-[18px]"
-                            : "text-[16px] text-text md:text-[18px] lg:text-[20px]"
+                            ? "text-[15px] md:text-[17px] lg:text-[18px]"
+                            : "text-[16px] md:text-[18px] lg:text-[20px]"
                         }`}
+                        style={{
+                          color: resolveTextColor(
+                            section.textColorVariant,
+                            accentColor,
+                            section.customTextColor,
+                            isCompact ? "#172426b3" : "#172426",
+                          ),
+                        }}
                       >
                         <span
                           aria-hidden="true"
@@ -341,7 +397,17 @@ export default function CaseStudyRenderer({
                         }}
                       >
                         <div className="flex h-[54px] w-[200px] items-center justify-center rounded-[35px] bg-muted/50 px-4 sm:w-[220px] md:h-[64px] md:w-[250px]">
-                          <span className="text-[18px] font-semibold text-text-dark md:text-[22px]">
+                          <span
+                            className="text-[18px] font-semibold md:text-[22px]"
+                            style={{
+                              color: resolveTextColor(
+                                section.textColorVariant,
+                                accentColor,
+                                section.customTextColor,
+                                "#322c2b",
+                              ),
+                            }}
+                          >
                             {step}
                           </span>
                         </div>
@@ -378,7 +444,16 @@ export default function CaseStudyRenderer({
                     {section.heading}
                   </h2>
                   {section.intro && (
-                    <p className="text-[16px] leading-[1.35] text-text md:text-[18px] lg:text-[20px]">
+                    <p
+                      className="text-[16px] leading-[1.35] md:text-[18px] lg:text-[20px]"
+                      style={{
+                        color: resolveTextColor(
+                          section.textColorVariant,
+                          accentColor,
+                          section.customTextColor,
+                        ),
+                      }}
+                    >
                       {section.intro}
                     </p>
                   )}
@@ -388,10 +463,29 @@ export default function CaseStudyRenderer({
                         key={item._key || iIdx}
                         className="flex flex-col gap-1"
                       >
-                        <h3 className="text-[20px] font-semibold leading-[1.2] text-text md:text-[24px]">
+                        <h3
+                          className="text-[20px] font-semibold leading-[1.2] md:text-[24px]"
+                          style={{
+                            color: resolveTextColor(
+                              section.textColorVariant,
+                              accentColor,
+                              section.customTextColor,
+                            ),
+                          }}
+                        >
                           {item.title}
                         </h3>
-                        <p className="text-[16px] leading-[1.35] text-text/75 md:text-[18px]">
+                        <p
+                          className="text-[16px] leading-[1.35] md:text-[18px]"
+                          style={{
+                            color: resolveTextColor(
+                              section.textColorVariant,
+                              accentColor,
+                              section.customTextColor,
+                              "#172426bf",
+                            ),
+                          }}
+                        >
                           {item.description}
                         </p>
                       </div>
@@ -406,6 +500,16 @@ export default function CaseStudyRenderer({
             const headingColor = getHeadingColor(
               section.headingVariant,
               accentColor,
+            );
+            const titleColor = resolveTextColor(
+              section.titleColorVariant,
+              accentColor,
+              section.customTitleColor,
+            );
+            const descriptionColor = resolveTextColor(
+              section.descriptionColorVariant,
+              accentColor,
+              section.customDescriptionColor,
             );
             return (
               <section key={key} className={SECTION_GUTTER}>
@@ -444,10 +548,16 @@ export default function CaseStudyRenderer({
                               reverse ? "md:order-2" : "md:order-1"
                             }`}
                           >
-                            <h3 className="text-[20px] font-semibold leading-[1.2] text-text md:text-[24px]">
+                            <h3
+                              className="text-[20px] font-semibold leading-[1.2] md:text-[24px]"
+                              style={{ color: titleColor }}
+                            >
                               {feat.title}
                             </h3>
-                            <p className="text-[16px] leading-[1.35] text-text md:text-[18px]">
+                            <p
+                              className="text-[16px] leading-[1.35] md:text-[18px]"
+                              style={{ color: descriptionColor }}
+                            >
                               {feat.description}
                             </p>
                           </div>
@@ -496,7 +606,7 @@ export default function CaseStudyRenderer({
                   ? "grid-cols-1 items-start gap-8 md:grid-cols-[447fr_282fr_442fr] md:gap-[36px]"
                   : "grid-cols-1 items-start gap-8 sm:grid-cols-2 lg:grid-cols-3"
                 : section.layout === "grid-2"
-                  ? "grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-x-[56px] md:gap-y-[84px]"
+                  ? "grid-cols-1 items-start gap-8 md:grid-cols-2 md:gap-x-[56px] md:gap-y-[84px]"
                   : "grid-cols-1";
 
             return (
@@ -510,7 +620,16 @@ export default function CaseStudyRenderer({
                       {section.heading}
                     </h2>
                     {section.intro && (
-                      <p className="text-[16px] leading-[1.35] text-text md:text-[18px] lg:text-[20px]">
+                      <p
+                        className="text-[16px] leading-[1.35] md:text-[18px] lg:text-[20px]"
+                        style={{
+                          color: resolveTextColor(
+                            section.textColorVariant,
+                            accentColor,
+                            section.customTextColor,
+                          ),
+                        }}
+                      >
                         {section.intro}
                       </p>
                     )}
@@ -538,12 +657,21 @@ export default function CaseStudyRenderer({
                       const h =
                         imgItem.dimensions?.height ?? imgItem.height ?? 1000;
 
+                      const alignClass =
+                        section.layout === "grid-2"
+                          ? imgItem.verticalAlign === "center"
+                            ? "md:self-center"
+                            : imgItem.verticalAlign === "bottom"
+                              ? "md:self-end"
+                              : "md:self-start"
+                          : "";
+
                       return (
                         <figure
                           key={imgItem._key || iIdx}
                           className={
                             section.layout === "grid-2"
-                              ? "mx-auto w-full"
+                              ? `mx-auto w-full ${alignClass}`
                               : "w-full"
                           }
                           style={
@@ -585,7 +713,14 @@ export default function CaseStudyRenderer({
                   <div className={SECTION_GUTTER}>
                     <p
                       className="text-[15px] font-medium leading-[1.35] md:text-[17px]"
-                      style={{ color: calloutAccent }}
+                      style={{
+                        color: resolveTextColor(
+                          section.textColorVariant,
+                          accentColor,
+                          section.customTextColor,
+                          calloutAccent,
+                        ),
+                      }}
                     >
                       {section.caption}
                     </p>

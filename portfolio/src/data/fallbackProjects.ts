@@ -296,7 +296,7 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
           { imageUrl: "/assets/case-studies/elisha/wireframe-2.png", width: 576, height: 481 },
           { imageUrl: "/assets/case-studies/elisha/wireframe-3.png", width: 511, height: 427 },
           { imageUrl: "/assets/case-studies/elisha/wireframe-4.png", width: 587, height: 490 },
-          { imageUrl: "/assets/case-studies/elisha/wireframe-5.png", width: 520, height: 370 },
+          { imageUrl: "/assets/case-studies/elisha/wireframe-5.png", width: 520, height: 370, verticalAlign: "center" },
           { imageUrl: "/assets/case-studies/elisha/wireframe-6.png", width: 594, height: 553 },
         ],
       },
@@ -305,6 +305,8 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         _type: "featureShowcaseSection",
         heading: "Key Features",
         layout: "right",
+        titleColorVariant: "muted-80",
+        descriptionColorVariant: "muted-70",
         features: [
           {
             title: "Logistics Dashboard",

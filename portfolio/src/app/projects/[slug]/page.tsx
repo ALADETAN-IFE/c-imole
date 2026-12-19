@@ -4,7 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import CaseStudyRenderer from "@/components/sections/project_detail/CaseStudyRenderer";
+import CaseStudyRenderer, {
+  resolveTextColor,
+} from "@/components/sections/project_detail/CaseStudyRenderer";
 import {
   FALLBACK_PROJECTS,
   getFallbackProjectBySlug,
@@ -150,7 +152,16 @@ async function ProjectDetailContent({
           <div className="mx-auto w-full max-w-[1440px] px-6 sm:px-8 md:px-12 lg:px-section-x">
             <p
               className="text-[16px] font-semibold leading-[1.35] md:text-[18px]"
-              style={{ color: accentColor }}
+              style={{
+                color: project.closingNoteColorVariant
+                  ? resolveTextColor(
+                      project.closingNoteColorVariant,
+                      accentColor,
+                      project.customClosingNoteColor,
+                      accentColor,
+                    )
+                  : accentColor,
+              }}
             >
               {project.closingNote}
             </p>
