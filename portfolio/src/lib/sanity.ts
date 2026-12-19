@@ -38,7 +38,7 @@ export function resolveImageUrl(
   return fallbackPath;
 }
 
-export type HeadingVariant = "accent" | "neutral";
+export type HeadingVariant = "accent" | "neutral" | "custom";
 
 export type RichTextSection = {
   _key?: string;
@@ -46,6 +46,7 @@ export type RichTextSection = {
   heading: string;
   headingVariant?: HeadingVariant;
   paragraphs: string[];
+  emphasisParagraph?: string;
   callout?: string;
 };
 
@@ -74,6 +75,7 @@ export type ToolsBannerSection = {
   _type: "toolsBannerSection";
   heading?: string;
   headingVariant?: HeadingVariant;
+  customHeadingColor?: string;
   tools: {
     _key?: string;
     name: string;
@@ -117,6 +119,7 @@ export type FeatureShowcaseSection = {
   _type: "featureShowcaseSection";
   heading?: string;
   headingVariant?: HeadingVariant;
+  layout?: "right" | "left" | "alternating";
   features: {
     _key?: string;
     title: string;

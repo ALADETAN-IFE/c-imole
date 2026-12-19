@@ -120,6 +120,12 @@ export const projectType = defineType({
               validation: (r) => r.required().min(1),
             }),
             defineField({
+              name: 'emphasisParagraph',
+              title: 'Emphasis Paragraph (Dark Neutral, Optional)',
+              type: 'text',
+              rows: 2,
+            }),
+            defineField({
               name: 'callout',
               title: 'Highlighted Callout (Optional)',
               type: 'text',
@@ -205,6 +211,32 @@ export const projectType = defineType({
           type: 'object',
           fields: [
             defineField({ name: 'heading', title: 'Heading', type: 'string', initialValue: 'Tools' }),
+            defineField({
+              name: 'headingVariant',
+              title: 'Heading Color Style',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Neutral Dark (#172426)', value: 'neutral' },
+                  { title: 'Accent Color', value: 'accent' },
+                  { title: 'Custom Hex Color', value: 'custom' },
+                ],
+                layout: 'radio',
+              },
+              initialValue: 'neutral',
+            }),
+            defineField({
+              name: 'customHeadingColor',
+              title: 'Custom Heading Hex Color',
+              type: 'string',
+              description: 'Optional hex color (e.g. #F14926) used when Heading Color Style is Custom Hex Color.',
+              hidden: ({ parent }) => parent?.headingVariant !== 'custom',
+              validation: (r) =>
+                r.custom((val) => {
+                  if (!val) return true;
+                  return /^#[0-9A-Fa-f]{3,8}$/.test(val) || 'Enter a valid hex color (e.g. #F14926)';
+                }),
+            }),
             defineField({
               name: 'tools',
               title: 'Tools',
@@ -319,6 +351,20 @@ export const projectType = defineType({
           type: 'object',
           fields: [
             defineField({ name: 'heading', title: 'Heading', type: 'string', initialValue: 'Key Features' }),
+            defineField({
+              name: 'layout',
+              title: 'Mockup Position (Desktop)',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Mockup on Right (Text Left)', value: 'right' },
+                  { title: 'Mockup on Left (Text Right)', value: 'left' },
+                  { title: 'Alternating', value: 'alternating' },
+                ],
+                layout: 'radio',
+              },
+              initialValue: 'right',
+            }),
             defineField({
               name: 'features',
               title: 'Features',
