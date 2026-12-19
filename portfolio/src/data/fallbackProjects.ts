@@ -227,9 +227,9 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         _type: "richTextSection",
         heading: "Overview",
         paragraphs: [
-          "Elisha Global Logistics is a logistics management web application designed to simplify the movement of documents, raw food items, and other goods within Lagos, Nigeria. The platform provides businesses and individuals with an efficient way to schedule deliveries, manage dispatch operations, monitor delivery progress, and coordinate with dispatch riders.",
+          "Elisha Global Logistics is a logistics management web application designed to simplify the movement of documents, raw food items, and other goods within Lagos, Nigeria. The platform provides businesses and individuals with an efficient way to schedule deliveries, manage dispatch operations, monitor delivery progress, and coordinate with dispatch riders. The goal is to create a seamless logistics experience that improves communication, reduces delivery delays, and enhances operational efficiency.",
         ],
-        callout:
+        emphasisParagraph:
           "As part of a three-designer team, I led the UX research, structured the design process, defined the user experience, and ensured the platform met the needs of businesses and individuals managing local deliveries within Lagos, Nigeria.",
       },
       {
@@ -275,7 +275,8 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         _key: "elisha-tools",
         _type: "toolsBannerSection",
         heading: "Tools",
-        headingVariant: "accent",
+        headingVariant: "custom",
+        customHeadingColor: "#F14926",
         tools: [{ name: "Figma" }, { name: "Google Forms" }],
       },
       {
@@ -291,33 +292,34 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         heading: "Wireframes",
         layout: "grid-2",
         images: [
-          { imageUrl: "/assets/case-studies/elisha/wireframe-1.png", width: 1440, height: 1340 },
-          { imageUrl: "/assets/case-studies/elisha/wireframe-2.png", width: 1440, height: 1202 },
-          { imageUrl: "/assets/case-studies/elisha/wireframe-3.png", width: 1440, height: 1202 },
-          { imageUrl: "/assets/case-studies/elisha/wireframe-4.png", width: 1440, height: 1202 },
-          { imageUrl: "/assets/case-studies/elisha/wireframe-5.png", width: 1440, height: 1024 },
-          { imageUrl: "/assets/case-studies/elisha/wireframe-6.png", width: 1440, height: 1340 },
+          { imageUrl: "/assets/case-studies/elisha/wireframe-1.png", width: 542, height: 504 },
+          { imageUrl: "/assets/case-studies/elisha/wireframe-2.png", width: 576, height: 481 },
+          { imageUrl: "/assets/case-studies/elisha/wireframe-3.png", width: 511, height: 427 },
+          { imageUrl: "/assets/case-studies/elisha/wireframe-4.png", width: 587, height: 490 },
+          { imageUrl: "/assets/case-studies/elisha/wireframe-5.png", width: 520, height: 370 },
+          { imageUrl: "/assets/case-studies/elisha/wireframe-6.png", width: 594, height: 553 },
         ],
       },
       {
         _key: "elisha-features",
         _type: "featureShowcaseSection",
         heading: "Key Features",
+        layout: "right",
         features: [
           {
             title: "Logistics Dashboard",
             description:
-              "A centralized dashboard providing an overview of delivery activities, pending requests, completed deliveries, and dispatch operations.",
+              "A centralised dashboard that provides an overview of delivery activities, pending requests, completed deliveries, and dispatch operations.",
             imageUrl: "/assets/case-studies/elisha/feature-dashboard.png",
           },
           {
             title: "Delivery Booking",
             description:
-              "Users can easily schedule deliveries by providing pickup address, recipient details, item descriptions, and delivery instructions.",
+              "Users can easily schedule deliveries by providing pickup locations, recipient details, item descriptions, and delivery instructions.",
             imageUrl: "/assets/case-studies/elisha/feature-booking.png",
           },
           {
-            title: "Real-Time Delivery Tracking",
+            title: "Real Time Delivery Tracking",
             description:
               "Users can monitor delivery progress and stay informed about the movement of their goods from pickup to destination.",
             imageUrl: "/assets/case-studies/elisha/feature-tracking.png",

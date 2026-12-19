@@ -23,7 +23,9 @@ function withAlpha(hex: string, alphaHex: string): string {
 function getHeadingColor(
   variant: HeadingVariant | undefined,
   accentColor: string,
+  customColor?: string,
 ): string {
+  if (variant === "custom" && customColor) return customColor;
   return variant === "neutral" ? "#172426" : accentColor;
 }
 
@@ -92,6 +94,11 @@ export default function CaseStudyRenderer({
                     {section.paragraphs?.map((p, pIdx) => (
                       <p key={pIdx}>{p}</p>
                     ))}
+                    {section.emphasisParagraph && (
+                      <p className="mt-2 font-medium leading-[1.35] text-text">
+                        {section.emphasisParagraph}
+                      </p>
+                    )}
                     {section.callout && (
                       <p
                         className="mt-2 font-medium leading-[1.35]"
@@ -225,8 +232,11 @@ export default function CaseStudyRenderer({
 
           case "toolsBannerSection": {
             const headingColor = getHeadingColor(
-              section.headingVariant ?? "neutral",
+              section.customHeadingColor && !section.headingVariant
+                ? "custom"
+                : (section.headingVariant ?? "neutral"),
               accentColor,
+              section.customHeadingColor,
             );
             return (
               <section key={key} className={SECTION_GUTTER}>
@@ -413,11 +423,21 @@ export default function CaseStudyRenderer({
                         feat.imageUrl,
                         1000,
                       );
-                      const reverse = fIdx % 2 === 1;
+                      const layoutMode = section.layout ?? "right";
+                      const reverse =
+                        layoutMode === "left"
+                          ? true
+                          : layoutMode === "alternating"
+                            ? fIdx % 2 === 1
+                            : false;
                       return (
                         <div
                           key={feat._key || fIdx}
-                          className="grid grid-cols-1 items-center gap-8 md:grid-cols-2"
+                          className={`grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12 ${
+                            reverse
+                              ? "lg:grid-cols-[500px_1fr]"
+                              : "lg:grid-cols-[1fr_500px]"
+                          }`}
                         >
                           <div
                             className={`flex flex-col gap-3 ${
@@ -427,13 +447,13 @@ export default function CaseStudyRenderer({
                             <h3 className="text-[20px] font-semibold leading-[1.2] text-text md:text-[24px]">
                               {feat.title}
                             </h3>
-                            <p className="text-[16px] leading-[1.35] text-text/80 md:text-[18px]">
+                            <p className="text-[16px] leading-[1.35] text-text md:text-[18px]">
                               {feat.description}
                             </p>
                           </div>
                           {imgSrc && (
                             <div
-                              className={`relative min-h-[260px] w-full overflow-hidden md:min-h-[340px] ${
+                              className={`relative min-h-[260px] w-full overflow-hidden md:min-h-[320px] ${
                                 reverse ? "md:order-1" : "md:order-2"
                               }`}
                             >
@@ -441,6 +461,7 @@ export default function CaseStudyRenderer({
                                 src={imgSrc}
                                 alt={feat.title}
                                 fill
+                                sizes="(max-width: 1024px) 100vw, 500px"
                                 className="object-contain"
                               />
                             </div>
@@ -475,7 +496,7 @@ export default function CaseStudyRenderer({
                   ? "grid-cols-1 items-start gap-8 md:grid-cols-[447fr_282fr_442fr] md:gap-[36px]"
                   : "grid-cols-1 items-start gap-8 sm:grid-cols-2 lg:grid-cols-3"
                 : section.layout === "grid-2"
-                  ? "grid-cols-1 items-start gap-8 md:grid-cols-2"
+                  ? "grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-x-[56px] md:gap-y-[84px]"
                   : "grid-cols-1";
 
             return (
@@ -518,7 +539,19 @@ export default function CaseStudyRenderer({
                         imgItem.dimensions?.height ?? imgItem.height ?? 1000;
 
                       return (
-                        <figure key={imgItem._key || iIdx} className="w-full">
+                        <figure
+                          key={imgItem._key || iIdx}
+                          className={
+                            section.layout === "grid-2"
+                              ? "mx-auto w-full"
+                              : "w-full"
+                          }
+                          style={
+                            section.layout === "grid-2"
+                              ? { maxWidth: `${w}px` }
+                              : undefined
+                          }
+                        >
                           <Image
                             src={imgSrc}
                             alt={imgItem.caption || section.heading}
