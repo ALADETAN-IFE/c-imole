@@ -544,7 +544,7 @@ export default function CaseStudyRenderer({
                           }`}
                         >
                           <div
-                            className={`flex flex-col gap-3 ${
+                            className={`flex flex-col gap-3 max-w-[623px] ${
                               reverse ? "md:order-2" : "md:order-1"
                             }`}
                           >
