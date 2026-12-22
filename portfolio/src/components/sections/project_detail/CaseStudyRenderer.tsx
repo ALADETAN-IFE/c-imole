@@ -58,13 +58,13 @@ function ToolIcon({ name }: { name: string }) {
   const lower = name.toLowerCase();
   if (lower.includes("figma")) {
     return (
-      <svg viewBox="0 0 38 57" className="h-11 w-11" aria-hidden="true">
-        <path fill="#1ABCFE" d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5Z" />
-        <path fill="#0ACF83" d="M9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0Z" />
-        <path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19Z" />
-        <path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5Z" />
-        <path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5Z" />
-      </svg>
+      <Image
+        src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg"
+        alt="Figma"
+        width={52}
+        height={52}
+        className="h-11 w-11 object-contain md:h-13 md:w-13"
+      />
     );
   }
   if (lower.includes("google")) {
