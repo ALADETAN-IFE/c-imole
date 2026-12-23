@@ -106,43 +106,95 @@ export default function CaseStudyRenderer({
               section.headingVariant,
               accentColor,
             );
+            const hasSideList = Boolean(section.sideListItems?.length);
+            const blockAlignClass =
+              section.blockAlign === "right"
+                ? section.maxWidth
+                  ? "w-full md:ml-auto"
+                  : "md:ml-auto md:w-[58%]"
+                : "w-full";
+            const headingAlignClass =
+              section.headingAlign === "right" ? "md:text-right" : "";
+
+            const mainContent = (
+              <div
+                className={`flex flex-col gap-4 md:gap-[24px] ${blockAlignClass}`}
+                style={
+                  section.maxWidth
+                    ? { maxWidth: `${section.maxWidth}px` }
+                    : undefined
+                }
+              >
+                <h2
+                  className={`text-[24px] font-bold leading-[1.2] md:text-[28px] lg:text-[32px] ${headingAlignClass}`}
+                  style={{ color: headingColor }}
+                >
+                  {section.heading}
+                </h2>
+                <div
+                  className="flex flex-col gap-0 text-[16px] leading-[1.35] md:text-[18px] lg:text-[20px]"
+                  style={{
+                    color: resolveTextColor(
+                      section.textColorVariant,
+                      accentColor,
+                      section.customTextColor,
+                    ),
+                  }}
+                >
+                  {section.paragraphs?.map((p, pIdx) => (
+                    <p key={pIdx}>{p}</p>
+                  ))}
+                  {section.emphasisParagraph && (
+                    <p className="mt-2 font-medium leading-[1.35] text-text">
+                      {section.emphasisParagraph}
+                    </p>
+                  )}
+                  {section.callout && (
+                    <p
+                      className="mt-2 font-medium leading-[1.35]"
+                      style={{ color: calloutAccent }}
+                    >
+                      {section.callout}
+                    </p>
+                  )}
+                </div>
+              </div>
+            );
+
             return (
               <section key={key} className={SECTION_GUTTER}>
-                <div className="flex flex-col gap-4 md:gap-[24px]">
-                  <h2
-                    className="text-[24px] font-bold leading-[1.2] md:text-[28px] lg:text-[32px]"
-                    style={{ color: headingColor }}
-                  >
-                    {section.heading}
-                  </h2>
-                  <div
-                    className="flex flex-col gap-0 text-[16px] leading-[1.35] md:text-[18px] lg:text-[20px]"
-                    style={{
-                      color: resolveTextColor(
-                        section.textColorVariant,
-                        accentColor,
-                        section.customTextColor,
-                      ),
-                    }}
-                  >
-                    {section.paragraphs?.map((p, pIdx) => (
-                      <p key={pIdx}>{p}</p>
-                    ))}
-                    {section.emphasisParagraph && (
-                      <p className="mt-2 font-medium leading-[1.35] text-text">
-                        {section.emphasisParagraph}
-                      </p>
-                    )}
-                    {section.callout && (
-                      <p
-                        className="mt-2 font-medium leading-[1.35]"
-                        style={{ color: calloutAccent }}
-                      >
-                        {section.callout}
-                      </p>
-                    )}
+                {hasSideList ? (
+                  <div className="flex flex-col gap-8 md:gap-12">
+                    {mainContent}
+                    <div className="flex flex-col gap-4 md:self-end">
+                      {section.sideListTitle && (
+                        <h3
+                          className="text-[20px] font-bold leading-[1.2] md:text-[24px]"
+                          style={{ color: headingColor }}
+                        >
+                          {section.sideListTitle}
+                        </h3>
+                      )}
+                      <ul className="flex flex-col gap-3">
+                        {section.sideListItems?.map((item, sIdx) => (
+                          <li
+                            key={sIdx}
+                            className="flex items-center gap-3 text-[16px] leading-[1.35] text-text md:text-[18px]"
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="inline-block h-[4px] w-[22px] shrink-0 rounded-full"
+                              style={{ backgroundColor: headingColor }}
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  mainContent
+                )}
               </section>
             );
           }
@@ -180,6 +232,9 @@ export default function CaseStudyRenderer({
                           accentColor,
                           section.customTextColor,
                         ),
+                        ...(section.introMaxWidth
+                          ? { maxWidth: `${section.introMaxWidth}px` }
+                          : {}),
                       }}
                     >
                       {introLines.map((line, lIdx) => (
@@ -207,41 +262,90 @@ export default function CaseStudyRenderer({
                     </p>
                   )}
 
-                  <ul
-                    className={`flex flex-col gap-[12px] ${
-                      section.listLead
-                        ? "mt-4 md:mt-[20px]"
-                        : introLines.length > 0
-                          ? "mt-5 md:mt-[32px]"
-                          : "mt-4 md:mt-[24px]"
-                    }`}
-                  >
-                    {section.items?.map((item, iIdx) => (
-                      <li
-                        key={iIdx}
-                        className={`flex items-start gap-2.5 leading-[1.35] ${
-                          isCompact
-                            ? "text-[15px] md:text-[17px] lg:text-[18px]"
-                            : "text-[16px] md:text-[18px] lg:text-[20px]"
-                        }`}
-                        style={{
-                          color: resolveTextColor(
-                            section.textColorVariant,
-                            accentColor,
-                            section.customTextColor,
-                            isCompact ? "#172426b3" : "#172426",
-                          ),
-                        }}
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="mt-[0.42em] h-[9px] w-[9px] shrink-0 rounded-full md:h-[10px] md:w-[10px]"
-                          style={{ backgroundColor: dotColor }}
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  {section.items && section.items.length > 0 && (
+                    <ul
+                      className={`flex flex-col gap-[12px] ${
+                        section.listLead
+                          ? "mt-4 md:mt-[20px]"
+                          : introLines.length > 0
+                            ? "mt-5 md:mt-[32px]"
+                            : "mt-4 md:mt-[24px]"
+                      }`}
+                    >
+                      {section.items.map((item, iIdx) => (
+                        <li
+                          key={iIdx}
+                          className={`flex items-start gap-2.5 leading-[1.35] ${
+                            isCompact
+                              ? "text-[15px] md:text-[17px] lg:text-[18px]"
+                              : "text-[16px] md:text-[18px] lg:text-[20px]"
+                          }`}
+                          style={{
+                            color: resolveTextColor(
+                              section.textColorVariant,
+                              accentColor,
+                              section.customTextColor,
+                              isCompact ? "#172426b3" : "#172426",
+                            ),
+                          }}
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-[0.42em] h-[9px] w-[9px] shrink-0 rounded-full md:h-[10px] md:w-[10px]"
+                            style={{ backgroundColor: dotColor }}
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {section.chartItems && section.chartItems.length > 0 && (
+                    <div className="mt-6 flex flex-col gap-10 md:mt-[40px] md:gap-[48px]">
+                      {section.chartItems.map((chart, cIdx) => {
+                        const chartSrc = resolveImageUrl(
+                          chart.chartImage ?? chart.chartImageUrl,
+                          chart.chartImageUrl,
+                          900,
+                        );
+                        return (
+                          <div
+                            key={chart._key || cIdx}
+                            className="flex flex-col gap-5"
+                          >
+                            <div
+                              className="flex items-start gap-2.5 text-[16px] font-semibold leading-[1.35] md:text-[18px] lg:text-[20px]"
+                              style={{
+                                color: resolveTextColor(
+                                  section.textColorVariant,
+                                  accentColor,
+                                  section.customTextColor,
+                                ),
+                              }}
+                            >
+                              <span
+                                aria-hidden="true"
+                                className="mt-[0.42em] h-[9px] w-[9px] shrink-0 rounded-full md:h-[10px] md:w-[10px]"
+                                style={{ backgroundColor: dotColor }}
+                              />
+                              <span>{chart.question}</span>
+                            </div>
+                            {chartSrc && (
+                              <div className="mx-auto w-full max-w-[560px]">
+                                <Image
+                                  src={chartSrc}
+                                  alt={chart.question}
+                                  width={699}
+                                  height={600}
+                                  className="block h-auto w-full"
+                                />
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
 
                   {(section.calloutTitle || section.calloutBody) && (
                     <div className="mt-6 flex flex-col gap-2.5 md:mt-[40px] md:gap-[16px]">
@@ -344,27 +448,67 @@ export default function CaseStudyRenderer({
               section.imageUrl,
               900,
             );
+            const wrapperClass = section.fullWidth
+              ? "mx-auto w-full max-w-[1440px]"
+              : SECTION_GUTTER;
             return (
-              <section key={key} className={SECTION_GUTTER}>
-                <div className="grid grid-cols-1 items-center gap-8 bg-muted px-6 py-10 md:grid-cols-2 md:px-12 md:py-12">
-                  <div className="flex flex-col gap-4">
+              <section key={key} className={wrapperClass}>
+                <div
+                  className={`grid grid-cols-1 items-center gap-8 bg-muted pt-10 md:grid-cols-[1.1fr_0.9fr] lg:pl-section-x ${
+                    section.fullWidth
+                      ? "px-6 md:min-h-[700px] md:pl-12 md:pr-0 lg:min-h-[919px] pb-0 md:pt-16"
+                      : imgSrc
+                        ? "px-6 pb-0 md:px-12 md:pt-14"
+                        : "px-6 py-10 md:px-12 md:py-12"
+                  }`}
+                >
+                  <div className="flex flex-col gap-3 pb-4 md:pb-14">
                     <h2
-                      className="text-[24px] font-bold leading-[1.2] md:text-[28px]"
+                      className="text-[24px] font-bold leading-[1.2] md:text-[28px] lg:text-[32px]"
                       style={{ color: accentColor }}
                     >
                       {section.heading}
                     </h2>
-                    <p className="text-[16px] leading-[1.35] text-text md:text-[18px]">
+                    {section.watermarkHeading && (
+                      <p
+                        aria-hidden="true"
+                        className="text-[32px] font-normal leading-[1.1] text-[#6e36a54d] sm:text-[46px] lg:text-[64px]"
+                      >
+                        {section.watermarkHeading}
+                      </p>
+                    )}
+                    <p
+                      className="mt-2 max-w-[626px] text-[16px] font-semibold leading-[1.45] md:text-[20px] lg:text-[24px]"
+                      style={{
+                        color: resolveTextColor(
+                          section.textColorVariant,
+                          accentColor,
+                          section.customTextColor,
+                          "#322C2B",
+                        ),
+                      }}
+                    >
                       {section.body}
                     </p>
                   </div>
                   {imgSrc && (
-                    <div className="relative min-h-[260px] w-full overflow-hidden">
+                    <div
+                      className={`relative w-full self-end overflow-hidden ${
+                        section.fullWidth
+                          ? "min-h-[360px] md:min-h-[640px] lg:min-h-[860px]"
+                          : "min-h-[280px] md:min-h-[420px]"
+                      }`}
+                    >
                       <Image
                         src={imgSrc}
                         alt={section.heading}
                         fill
-                        className="object-contain"
+                        sizes="(max-width: 768px) 100vw, 560px"
+                        className={`object-contain ${
+                          section.fullWidth
+                            ? "object-bottom md:object-right-bottom"
+                            : "object-bottom"
+                        }`}
                       />
                     </div>
                   )}
@@ -372,6 +516,37 @@ export default function CaseStudyRenderer({
               </section>
             );
           }
+
+          case "milestoneCardsSection":
+            return (
+              <section key={key} className={SECTION_GUTTER}>
+                <div className="flex flex-col gap-10 md:gap-16">
+                  <h2 className="text-[24px] font-bold leading-[1.2] md:text-[28px] lg:text-[32px]">
+                    {section.headingPrefix && (
+                      <span className="text-text-dark">{section.headingPrefix} </span>
+                    )}
+                    <span style={{ color: accentColor }}>
+                      {section.headingAccent}
+                    </span>
+                  </h2>
+                  <div className="mx-auto flex flex-wrap items-center justify-center gap-10 py-6 md:gap-14">
+                    {section.cards?.map((card, cIdx) => (
+                      <div
+                        key={card._key || cIdx}
+                        className="flex h-[180px] w-[190px] rotate-[22deg] flex-col justify-center gap-2 rounded-[16px] bg-[#F5F7F8] px-6 shadow-[0px_4px_20px_rgba(23,36,38,0.05)] md:h-[210px] md:w-[220px]"
+                      >
+                        <span className="text-[22px] font-bold leading-[1.2] text-text-dark md:text-[26px]">
+                          {card.duration}
+                        </span>
+                        <span className="text-[18px] font-normal leading-[1.2] text-text-dark md:text-[20px]">
+                          {card.label}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            );
 
           case "designProcessSection": {
             const headingColor = getHeadingColor(
@@ -511,21 +686,45 @@ export default function CaseStudyRenderer({
               accentColor,
               section.customDescriptionColor,
             );
+            const isRelaxedSection = section.featureGap === "relaxed";
             return (
-              <section key={key} className={SECTION_GUTTER}>
-                <div className="flex flex-col gap-8 md:gap-[44px]">
+              <section
+                key={key}
+                className={`${SECTION_GUTTER} overflow-x-clip ${
+                  isRelaxedSection ? "mt-16 md:mt-[140px]" : ""
+                }`}
+              >
+                <div
+                  className={`flex flex-col ${
+                    isRelaxedSection ? "gap-10 md:gap-[56px]" : "gap-8 md:gap-[44px]"
+                  }`}
+                >
                   <h2
                     className="text-[24px] font-bold leading-[1.2] md:text-[28px] lg:text-[32px]"
                     style={{ color: headingColor }}
                   >
                     {section.heading || "Key Features"}
                   </h2>
-                  <div className="flex flex-col gap-12">
+                  <div
+                    className={`flex flex-col ${
+                      section.featureGap === "relaxed"
+                        ? "gap-14 md:gap-[88px] lg:gap-[112px]"
+                        : "gap-12"
+                    }`}
+                    style={
+                      section.fontFamily === "system"
+                        ? {
+                            fontFamily:
+                              '"Segoe UI", system-ui, -apple-system, sans-serif',
+                          }
+                        : undefined
+                    }
+                  >
                     {section.features?.map((feat, fIdx) => {
                       const imgSrc = resolveImageUrl(
                         feat.image ?? feat.imageUrl,
                         feat.imageUrl,
-                        1000,
+                        1200,
                       );
                       const layoutMode = section.layout ?? "right";
                       const reverse =
@@ -534,28 +733,53 @@ export default function CaseStudyRenderer({
                           : layoutMode === "alternating"
                             ? fIdx % 2 === 1
                             : false;
+                      const isPortrait = section.mockupSize === "portrait";
+                      const isRelaxed = section.featureGap === "relaxed";
+                      const alignTop = feat.textVerticalAlign === "top";
+                      const gridColsClass = feat.wideMockup
+                        ? reverse
+                          ? "lg:grid-cols-[840px_1fr]"
+                          : "lg:grid-cols-[1fr_840px]"
+                        : isPortrait
+                          ? reverse
+                            ? "lg:grid-cols-[720px_1fr]"
+                            : "lg:grid-cols-[1fr_720px]"
+                          : reverse
+                            ? "lg:grid-cols-[500px_1fr]"
+                            : "lg:grid-cols-[1fr_500px]";
                       return (
                         <div
                           key={feat._key || fIdx}
-                          className={`grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12 ${
-                            reverse
-                              ? "lg:grid-cols-[500px_1fr]"
-                              : "lg:grid-cols-[1fr_500px]"
-                          }`}
+                          className={`grid grid-cols-1 gap-8 md:grid-cols-2 ${
+                            isRelaxed ? "md:gap-6 lg:gap-8" : "md:gap-12"
+                          } ${
+                            alignTop ? "items-start" : "items-center"
+                          } ${gridColsClass}`}
                         >
                           <div
-                            className={`flex flex-col gap-3 max-w-[623px] ${
-                              reverse ? "md:order-2" : "md:order-1"
+                            className={`flex w-full flex-col ${
+                              isRelaxed ? "gap-4 md:gap-8" : "gap-3"
+                            } ${
+                              alignTop ? "md:pt-[64px]" : ""
+                            } ${
+                              reverse ? "md:order-2 md:ml-auto" : "md:order-1"
                             }`}
+                            style={{
+                              maxWidth: `${feat.textMaxWidth ?? (isRelaxed ? 480 : 623)}px`,
+                            }}
                           >
                             <h3
-                              className="text-[20px] font-semibold leading-[1.2] md:text-[24px]"
+                              className="text-[20px] font-bold leading-[1.2] md:text-[24px]"
                               style={{ color: titleColor }}
                             >
                               {feat.title}
                             </h3>
                             <p
-                              className="text-[16px] leading-[1.35] md:text-[18px]"
+                              className={`text-[16px] leading-[1.4] md:text-[18px] ${
+                                section.descriptionWeight === "semibold"
+                                  ? "font-semibold"
+                                  : "font-normal"
+                              }`}
                               style={{ color: descriptionColor }}
                             >
                               {feat.description}
@@ -563,15 +787,35 @@ export default function CaseStudyRenderer({
                           </div>
                           {imgSrc && (
                             <div
-                              className={`relative min-h-[260px] w-full overflow-hidden md:min-h-[320px] ${
-                                reverse ? "md:order-1" : "md:order-2"
+                              className={`relative w-full overflow-visible ${
+                                feat.wideMockup
+                                  ? "min-h-[460px] md:min-h-[680px] lg:min-h-[900px]"
+                                  : isPortrait
+                                    ? "min-h-[440px] md:min-h-[640px] lg:min-h-[860px]"
+                                    : "min-h-[260px] md:min-h-[320px]"
+                              } ${
+                                isPortrait && isRelaxed
+                                  ? reverse
+                                    ? feat.wideMockup
+                                      ? "md:order-1 lg:-ml-[56px]"
+                                      : "md:order-1 lg:-ml-[48px]"
+                                    : "md:order-2 lg:-mr-[48px]"
+                                  : reverse
+                                    ? "md:order-1"
+                                    : "md:order-2"
                               }`}
                             >
                               <Image
                                 src={imgSrc}
                                 alt={feat.title}
                                 fill
-                                sizes="(max-width: 1024px) 100vw, 500px"
+                                sizes={
+                                  feat.wideMockup
+                                    ? "(max-width: 1024px) 100vw, 840px"
+                                    : isPortrait
+                                      ? "(max-width: 1024px) 100vw, 720px"
+                                      : "(max-width: 1024px) 100vw, 500px"
+                                }
                                 className="object-contain"
                               />
                             </div>
@@ -607,10 +851,19 @@ export default function CaseStudyRenderer({
                   : "grid-cols-1 items-start gap-8 sm:grid-cols-2 lg:grid-cols-3"
                 : section.layout === "grid-2"
                   ? "grid-cols-1 items-start gap-8 md:grid-cols-2 md:gap-x-[56px] md:gap-y-[84px]"
-                  : "grid-cols-1";
+                  : section.relaxedSpacing
+                    ? "grid-cols-1 gap-14 md:gap-[140px]"
+                    : "grid-cols-1 gap-10 md:gap-[64px]";
 
             return (
-              <section key={key} className="flex flex-col gap-6 md:gap-[36px]">
+              <section
+                key={key}
+                className={`flex flex-col ${
+                  section.relaxedSpacing
+                    ? "gap-12 md:gap-[120px]"
+                    : "gap-6 md:gap-[36px]"
+                }`}
+              >
                 <div className={SECTION_GUTTER}>
                   <div className="flex flex-col gap-4 md:gap-[24px]">
                     <h2
@@ -693,7 +946,7 @@ export default function CaseStudyRenderer({
                                   : "(max-width: 768px) 100vw, 1232px"
                             }
                             className={`block h-auto w-full ${
-                              section.fullWidth
+                              section.fullWidth || section.noShadow
                                 ? ""
                                 : "shadow-[0px_0px_10px_5px_rgba(55,55,55,0.12)]"
                             }`}
