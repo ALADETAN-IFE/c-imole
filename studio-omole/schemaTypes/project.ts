@@ -153,6 +153,38 @@ export const projectType = defineType({
               initialValue: 'accent',
             }),
             defineField({
+              name: 'blockAlign',
+              title: 'Section Block Alignment (Desktop)',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Left', value: 'left' },
+                  { title: 'Right Offset', value: 'right' },
+                ],
+                layout: 'radio',
+              },
+              initialValue: 'left',
+            }),
+            defineField({
+              name: 'headingAlign',
+              title: 'Heading Alignment (Desktop)',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Left', value: 'left' },
+                  { title: 'Right', value: 'right' },
+                ],
+                layout: 'radio',
+              },
+              initialValue: 'left',
+            }),
+            defineField({
+              name: 'maxWidth',
+              title: 'Max Content Width in px (Optional)',
+              type: 'number',
+              description: 'Optional desktop max width in pixels (e.g. 871, 747, 709). Leave empty for full container width.',
+            }),
+            defineField({
               name: 'paragraphs',
               title: 'Paragraphs',
               type: 'array',
@@ -171,6 +203,17 @@ export const projectType = defineType({
               title: 'Highlighted Callout (Optional)',
               type: 'text',
               rows: 2,
+            }),
+            defineField({
+              name: 'sideListTitle',
+              title: 'Side List Heading (Optional, Right Column)',
+              type: 'string',
+            }),
+            defineField({
+              name: 'sideListItems',
+              title: 'Side List Items (Optional, Right Column)',
+              type: 'array',
+              of: [{ type: 'string' }],
             }),
           ],
           preview: {
@@ -211,6 +254,11 @@ export const projectType = defineType({
               initialValue: 'default',
             }),
             defineField({ name: 'intro', title: 'Intro Text (Optional)', type: 'text', rows: 3 }),
+            defineField({
+              name: 'introMaxWidth',
+              title: 'Intro Max Width in px (Optional)',
+              type: 'number',
+            }),
             defineField({ name: 'listLead', title: 'List Lead-in Line (Optional)', type: 'string' }),
             ...createTextColorFields('textColorVariant', 'customTextColor', 'Body Text Color'),
             defineField({
@@ -218,7 +266,20 @@ export const projectType = defineType({
               title: 'Bullet Items',
               type: 'array',
               of: [{ type: 'string' }],
-              validation: (r) => r.required().min(1),
+            }),
+            defineField({
+              name: 'chartItems',
+              title: 'Survey Questions with Charts (Optional)',
+              type: 'array',
+              of: [
+                defineArrayMember({
+                  type: 'object',
+                  fields: [
+                    defineField({ name: 'question', title: 'Question', type: 'string', validation: (r) => r.required() }),
+                    defineField({ name: 'chartImage', title: 'Chart Image', type: 'image', options: { hotspot: true } }),
+                  ],
+                }),
+              ],
             }),
             defineField({ name: 'calloutTitle', title: 'Callout Title (Optional)', type: 'string' }),
             defineField({ name: 'calloutBody', title: 'Callout Body (Optional)', type: 'text', rows: 3 }),
@@ -306,12 +367,46 @@ export const projectType = defineType({
           type: 'object',
           fields: [
             defineField({ name: 'heading', title: 'Heading', type: 'string', validation: (r) => r.required() }),
+            defineField({ name: 'watermarkHeading', title: 'Faded Watermark Heading (Optional)', type: 'string' }),
             defineField({ name: 'body', title: 'Body', type: 'text', rows: 3, validation: (r) => r.required() }),
+            ...createTextColorFields('textColorVariant', 'customTextColor', 'Body Text Color'),
             defineField({ name: 'image', title: 'Image', type: 'image', options: { hotspot: true } }),
+            defineField({ name: 'fullWidth', title: 'Full Width Banner', type: 'boolean', initialValue: false }),
           ],
           preview: {
             select: { title: 'heading' },
             prepare: ({ title }) => ({ title: title || 'Our Initiative', subtitle: 'Initiative Banner' }),
+          },
+        }),
+        defineArrayMember({
+          name: 'milestoneCardsSection',
+          title: 'Timeline / Milestone Cards',
+          type: 'object',
+          fields: [
+            defineField({ name: 'headingPrefix', title: 'Heading Prefix (Neutral Dark)', type: 'string' }),
+            defineField({ name: 'headingAccent', title: 'Heading Accent Word', type: 'string', validation: (r) => r.required() }),
+            defineField({
+              name: 'cards',
+              title: 'Milestone Cards',
+              type: 'array',
+              of: [
+                defineArrayMember({
+                  type: 'object',
+                  fields: [
+                    defineField({ name: 'duration', title: 'Duration (e.g. 1 Week)', type: 'string', validation: (r) => r.required() }),
+                    defineField({ name: 'label', title: 'Phase Label (e.g. Research)', type: 'string', validation: (r) => r.required() }),
+                  ],
+                }),
+              ],
+              validation: (r) => r.required().min(1),
+            }),
+          ],
+          preview: {
+            select: { prefix: 'headingPrefix', accent: 'headingAccent' },
+            prepare: ({ prefix, accent }) => ({
+              title: [prefix, accent].filter(Boolean).join(' ') || 'Timeline Cards',
+              subtitle: 'Milestone Cards',
+            }),
           },
         }),
         defineArrayMember({
@@ -409,6 +504,58 @@ export const projectType = defineType({
               },
               initialValue: 'right',
             }),
+            defineField({
+              name: 'mockupSize',
+              title: 'Mockup Aspect / Height',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Landscape / Laptop (320px)', value: 'landscape' },
+                  { title: 'Portrait / Phone (440px+)', value: 'portrait' },
+                ],
+                layout: 'radio',
+              },
+              initialValue: 'landscape',
+            }),
+            defineField({
+              name: 'featureGap',
+              title: 'Row Spacing',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Default (48px)', value: 'default' },
+                  { title: 'Relaxed (160px-200px)', value: 'relaxed' },
+                ],
+                layout: 'radio',
+              },
+              initialValue: 'default',
+            }),
+            defineField({
+              name: 'descriptionWeight',
+              title: 'Description Font Weight',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Normal (400)', value: 'normal' },
+                  { title: 'Semibold (600)', value: 'semibold' },
+                ],
+                layout: 'radio',
+              },
+              initialValue: 'normal',
+            }),
+            defineField({
+              name: 'fontFamily',
+              title: 'Font Family',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'Theme Default (Outfit)', value: 'inherit' },
+                  { title: 'System Sans (Segoe UI)', value: 'system' },
+                ],
+                layout: 'radio',
+              },
+              initialValue: 'inherit',
+            }),
             ...createTextColorFields('titleColorVariant', 'customTitleColor', 'Feature Title Color'),
             ...createTextColorFields('descriptionColorVariant', 'customDescriptionColor', 'Feature Description Color'),
             defineField({
@@ -422,6 +569,30 @@ export const projectType = defineType({
                     defineField({ name: 'title', title: 'Feature Title', type: 'string', validation: (r) => r.required() }),
                     defineField({ name: 'description', title: 'Description', type: 'text', rows: 3, validation: (r) => r.required() }),
                     defineField({ name: 'image', title: 'Mockup Image (Optional)', type: 'image', options: { hotspot: true } }),
+                    defineField({
+                      name: 'textVerticalAlign',
+                      title: 'Text Vertical Alignment (Desktop)',
+                      type: 'string',
+                      options: {
+                        list: [
+                          { title: 'Center', value: 'center' },
+                          { title: 'Top', value: 'top' },
+                        ],
+                        layout: 'radio',
+                      },
+                      initialValue: 'center',
+                    }),
+                    defineField({
+                      name: 'wideMockup',
+                      title: 'Wide Mockup Column (e.g. Dual Phones)',
+                      type: 'boolean',
+                      initialValue: false,
+                    }),
+                    defineField({
+                      name: 'textMaxWidth',
+                      title: 'Text Max Width in px (Optional)',
+                      type: 'number',
+                    }),
                   ],
                 }),
               ],
@@ -458,6 +629,18 @@ export const projectType = defineType({
             defineField({
               name: 'fullWidth',
               title: 'Full Width (Same Width as Hero)',
+              type: 'boolean',
+              initialValue: false,
+            }),
+            defineField({
+              name: 'noShadow',
+              title: 'Disable Drop Shadow',
+              type: 'boolean',
+              initialValue: false,
+            }),
+            defineField({
+              name: 'relaxedSpacing',
+              title: 'Relaxed Heading-to-Image Spacing',
               type: 'boolean',
               initialValue: false,
             }),

@@ -52,11 +52,23 @@ export type RichTextSection = {
   _type: "richTextSection";
   heading: string;
   headingVariant?: HeadingVariant;
+  blockAlign?: "left" | "right";
+  headingAlign?: "left" | "right";
+  maxWidth?: number;
   paragraphs: string[];
   textColorVariant?: TextColorVariant;
   customTextColor?: string;
   emphasisParagraph?: string;
   callout?: string;
+  sideListTitle?: string;
+  sideListItems?: string[];
+};
+
+export type BulletListChartItem = {
+  _key?: string;
+  question: string;
+  chartImage?: unknown;
+  chartImageUrl?: string;
 };
 
 export type BulletListSection = {
@@ -66,10 +78,12 @@ export type BulletListSection = {
   headingVariant?: HeadingVariant;
   textSize?: "default" | "compact";
   intro?: string;
+  introMaxWidth?: number;
   listLead?: string;
   textColorVariant?: TextColorVariant;
   customTextColor?: string;
-  items: string[];
+  items?: string[];
+  chartItems?: BulletListChartItem[];
   calloutTitle?: string;
   calloutBody?: string;
 };
@@ -99,9 +113,25 @@ export type InitiativeBannerSection = {
   _key?: string;
   _type: "initiativeBannerSection";
   heading: string;
+  watermarkHeading?: string;
   body: string;
+  textColorVariant?: TextColorVariant;
+  customTextColor?: string;
   image?: unknown;
   imageUrl?: string;
+  fullWidth?: boolean;
+};
+
+export type MilestoneCardsSection = {
+  _key?: string;
+  _type: "milestoneCardsSection";
+  headingPrefix?: string;
+  headingAccent: string;
+  cards: {
+    _key?: string;
+    duration: string;
+    label: string;
+  }[];
 };
 
 export type DesignProcessSection = {
@@ -135,6 +165,10 @@ export type FeatureShowcaseSection = {
   heading?: string;
   headingVariant?: HeadingVariant;
   layout?: "right" | "left" | "alternating";
+  mockupSize?: "landscape" | "portrait";
+  featureGap?: "default" | "relaxed";
+  descriptionWeight?: "normal" | "semibold";
+  fontFamily?: "inherit" | "system";
   titleColorVariant?: TextColorVariant;
   customTitleColor?: string;
   descriptionColorVariant?: TextColorVariant;
@@ -145,6 +179,9 @@ export type FeatureShowcaseSection = {
     description: string;
     image?: unknown;
     imageUrl?: string;
+    textVerticalAlign?: "top" | "center";
+    wideMockup?: boolean;
+    textMaxWidth?: number;
   }[];
 };
 
@@ -172,6 +209,8 @@ export type VisualGallerySection = {
   textColorVariant?: TextColorVariant;
   customTextColor?: string;
   fullWidth?: boolean;
+  noShadow?: boolean;
+  relaxedSpacing?: boolean;
   layout?: "single" | "grid-2" | "grid-3";
   images: VisualGalleryImage[];
 };
@@ -182,6 +221,7 @@ export type CaseStudySection =
   | AudienceBannerSection
   | ToolsBannerSection
   | InitiativeBannerSection
+  | MilestoneCardsSection
   | DesignProcessSection
   | TitledItemsSection
   | FeatureShowcaseSection
