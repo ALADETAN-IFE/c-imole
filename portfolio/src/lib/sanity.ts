@@ -182,6 +182,11 @@ export type FeatureShowcaseSection = {
     textVerticalAlign?: "top" | "center";
     wideMockup?: boolean;
     textMaxWidth?: number;
+    framedMockup?: boolean;
+    tiltDeg?: number;
+    frameColor?: string;
+    titleColorVariant?: TextColorVariant;
+    customTitleColor?: string;
   }[];
 };
 
@@ -193,6 +198,7 @@ export type VisualGalleryImage = {
   verticalAlign?: "top" | "center" | "bottom";
   width?: number;
   height?: number;
+  maxWidth?: number;
   dimensions?: {
     width?: number;
     height?: number;

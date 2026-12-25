@@ -98,7 +98,11 @@ async function ProjectDetailContent({
       {heroSrc && (
         <div className="mx-auto mt-8 w-full max-w-[1440px] md:mt-12">
           {isPhoneShowcase ? (
-            <div className="relative mx-auto h-[320px] w-full sm:h-[440px] md:h-[990px]">
+            <div
+              className={`relative mx-auto h-[320px] w-full sm:h-[440px] ${
+                slug === "foodie-fi" ? "md:h-[760px]" : "md:h-[990px]"
+              }`}
+            >
               <Image
                 src={heroSrc}
                 alt={`${project.title} case study hero`}

@@ -679,21 +679,22 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         _type: "richTextSection",
         heading: "Problem Statement",
         paragraphs: [
-          "Ordering food online often feels cluttered and unreliable when users cannot easily browse local restaurants, compare dishes, or track delivery progress accurately.",
+          "Finding and ordering meals from local restaurants can be a frustrating and time-consuming experience for users. They often struggle to discover nearby restaurants, compare meal options, and place orders conveniently. Additionally, the lack of accurate delivery updates creates uncertainty about when their food will arrive. These challenges can lead to poor user experiences, delayed orders, and difficulty accessing preferred meals.",
         ],
       },
       {
         _key: "foodie-solution",
         _type: "richTextSection",
-        heading: "Solution Statement",
+        heading: "Possible Solution",
         paragraphs: [
-          "Foodie-Fi provides a streamlined mobile ordering experience connecting diners with local restaurants, clear dish previews, fast checkout, and live delivery tracking.",
+          "The mobile food app provides a convenient, user-friendly platform that connects users with local restaurants and their favorite meals. It enables users to discover nearby restaurants, explore menus, compare food options, and place orders seamlessly. With real-time delivery tracking and order status updates, users can monitor their deliveries and know when to expect their meals. The app aims to make food discovery, ordering, and delivery faster, easier, and more reliable.",
         ],
       },
       {
         _key: "foodie-initiative",
         _type: "visualGallerySection",
-        heading: "Our Initiative",
+        heading: "",
+        noShadow: true,
         layout: "single",
         images: [
           {
@@ -708,7 +709,7 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         _type: "richTextSection",
         heading: "Goals",
         paragraphs: [
-          "Create an intuitive, visually appetizing food discovery and delivery flow that takes users from craving to doorstep with minimal friction.",
+          "The goal of the mobile food app is to simplify food discovery, ordering, and delivery while creating a seamless and satisfying user experience",
         ],
       },
       {
@@ -732,6 +733,18 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
           "What would make you trust a food delivery app?",
           "What features would improve your food-ordering experience?",
         ],
+      },
+      {
+        _key: "foodie-findings",
+        _type: "bulletListSection",
+        heading: "Research Findings",
+        items: [
+          "Users want a faster and more convenient way to discover nearby restaurants.",
+          "Unclear delivery times create frustration and uncertainty.",
+          "Food images, reviews, prices, and ratings influence ordering decisions.",
+          "Users want transparent order updates from checkout to delivery.",
+          "Simple navigation and easy search make food ordering more enjoyable.",
+        ],
         calloutTitle: "Research takeaway",
         calloutBody:
           "Users need a food-ordering experience that is convenient, transparent, and reliable. Foodie-Fi should prioritize restaurant discovery, clear food information, streamlined checkout, and real-time delivery tracking.",
@@ -747,39 +760,88 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         _key: "foodie-wireframes",
         _type: "visualGallerySection",
         heading: "Wireframes",
+        noShadow: true,
         layout: "single",
         images: [
           {
             imageUrl: "/assets/case-studies/foodie-fi/wireframes.png",
             width: 1080,
             height: 1080,
+            maxWidth: 1080,
           },
         ],
       },
       {
         _key: "foodie-features",
-        _type: "titledItemsSection",
+        _type: "featureShowcaseSection",
         heading: "Key Features",
-        items: [
+        layout: "right",
+        mockupSize: "portrait",
+        titleColorVariant: "muted-80",
+        descriptionColorVariant: "muted-70",
+        features: [
           {
+            _key: "foodie-feat-filter",
             title: "Filter Page",
-            description: "Quickly narrow restaurants by cuisine, price, rating, and delivery time.",
+            description:
+              "Users get to filter meals based on their preferred cuisine, price range, dietary needs, and food preferences.",
+            imageUrl: "/assets/case-studies/foodie-fi/feature-filter.png",
+            textVerticalAlign: "top",
+            textMaxWidth: 715,
+            framedMockup: true,
+            frameColor: "#F14926",
+            tiltDeg: 4.16,
           },
           {
+            _key: "foodie-feat-categories",
             title: "Food Categories",
-            description: "Visual category browsing for rice, snacks, salads, soups, and noodles.",
+            description:
+              "Users get to explore different food categories, including local dishes, international cuisines, healthy meals, and dietary options, to find meals that suit their preferences.",
+            imageUrl: "/assets/case-studies/foodie-fi/feature-categories.png",
+            textVerticalAlign: "top",
+            textMaxWidth: 632,
+            framedMockup: true,
+            frameColor: "#F14926",
+            tiltDeg: 2.04,
           },
           {
+            _key: "foodie-feat-restaurants",
             title: "Restaurant Listing",
-            description: "Clean restaurant cards with ratings, offers, and popular dishes.",
+            description:
+              "Users get to explore restaurants, discover nearby dining options, view ratings, check availability, check reviews, and browse menus to find their preferred meals.",
+            imageUrl: "/assets/case-studies/foodie-fi/feature-restaurants.png",
+            textVerticalAlign: "top",
+            textMaxWidth: 626,
+            titleColorVariant: "default",
+            framedMockup: true,
+            frameColor: "#F14926",
+            tiltDeg: 4.95,
           },
           {
+            _key: "foodie-feat-track",
             title: "Track Order",
-            description: "Live map and step-by-step delivery status from kitchen to doorstep.",
+            description:
+              "Users get to track their food orders in real time, monitor delivery progress, view estimated arrival times, and contact their delivery rider for updates.",
+            imageUrl: "/assets/case-studies/foodie-fi/feature-track-order.png",
+            textVerticalAlign: "top",
+            textMaxWidth: 598,
+            titleColorVariant: "default",
+            framedMockup: true,
+            frameColor: "#F14926",
+            tiltDeg: 6.91,
           },
           {
+            _key: "foodie-feat-cart",
             title: "Add to Cart",
-            description: "Simple quantity controls and transparent order summary before checkout.",
+            description:
+              "Users get to customize their meals, select quantity, add extra toppings or ingredients, view the total price, and add their preferred meals to the cart before checkout.",
+            imageUrl: "/assets/case-studies/foodie-fi/feature-add-to-cart.png",
+            textVerticalAlign: "top",
+            textMaxWidth: 553,
+            titleColorVariant: "default",
+            framedMockup: true,
+            frameColor: "#F14926",
+            tiltDeg: 7.51,
           },
         ],
       },
@@ -787,7 +849,9 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         _key: "foodie-flow",
         _type: "visualGallerySection",
         heading: "User Flow Chart",
+        headingVariant: "neutral",
         fullWidth: true,
+        noShadow: true,
         layout: "single",
         images: [
           {
@@ -798,8 +862,6 @@ export const FALLBACK_PROJECTS: SanityProject[] = [
         ],
       },
     ],
-    closingNote:
-      "Foodie-Fi brings local food discovery, fast ordering, and reliable real-time tracking together in one cohesive mobile experience.",
   },
 ];
 

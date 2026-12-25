@@ -774,7 +774,15 @@ export default function CaseStudyRenderer({
                           >
                             <h3
                               className="text-[20px] font-bold leading-[1.2] md:text-[24px]"
-                              style={{ color: titleColor }}
+                              style={{
+                                color: feat.titleColorVariant
+                                  ? resolveTextColor(
+                                      feat.titleColorVariant,
+                                      accentColor,
+                                      feat.customTitleColor,
+                                    )
+                                  : titleColor,
+                              }}
                             >
                               {feat.title}
                             </h3>
@@ -791,34 +799,74 @@ export default function CaseStudyRenderer({
                           </div>
                           {imgSrc &&
                             (isPortrait ? (
-                              <div
-                                className={`mx-auto w-full ${
-                                  feat.wideMockup
-                                    ? "max-w-[680px]"
-                                    : "max-w-[540px]"
-                                } ${
-                                  isRelaxed
-                                    ? reverse
-                                      ? "md:order-1 lg:-ml-[24px]"
-                                      : "md:order-2 lg:-mr-[24px]"
-                                    : reverse
-                                      ? "md:order-1"
-                                      : "md:order-2"
-                                }`}
-                              >
-                                <Image
-                                  src={imgSrc}
-                                  alt={feat.title}
-                                  width={feat.wideMockup ? 2267 : 1600}
-                                  height={2200}
-                                  sizes={
+                              feat.framedMockup ? (
+                                <div
+                                  className={`mx-auto flex w-full max-w-[460px] items-center justify-center py-6 md:py-10 ${
+                                    reverse ? "md:order-1" : "md:order-2"
+                                  }`}
+                                >
+                                  <div
+                                    className="relative w-[270px] rounded-[42px] p-[12px] shadow-[18px_28px_42px_rgba(23,36,38,0.18)] sm:w-[310px] sm:rounded-[48px] sm:p-[14px] md:w-[330px]"
+                                    style={{
+                                      backgroundColor:
+                                        feat.frameColor || accentColor,
+                                      transform: feat.tiltDeg
+                                        ? `rotate(${feat.tiltDeg}deg)`
+                                        : undefined,
+                                    }}
+                                  >
+                                    <div
+                                      aria-hidden="true"
+                                      className="pointer-events-none absolute left-1/2 top-[18px] z-10 flex -translate-x-1/2 items-center gap-2"
+                                    >
+                                      <span className="h-[6px] w-[6px] rounded-full bg-[#333]/50" />
+                                      <span className="h-[6px] w-[64px] rounded-full bg-[#333]/40" />
+                                      <span className="flex h-[14px] w-[14px] items-center justify-center rounded-full bg-[#313131]/50">
+                                        <span className="h-[7px] w-[7px] rounded-full bg-white/50" />
+                                      </span>
+                                    </div>
+                                    <div className="overflow-hidden rounded-[32px] bg-white sm:rounded-[36px]">
+                                      <Image
+                                        src={imgSrc}
+                                        alt={feat.title}
+                                        width={375}
+                                        height={812}
+                                        sizes="(max-width: 768px) 270px, 330px"
+                                        className="block h-auto w-full object-cover"
+                                      />
+                                    </div>
+                                  </div>
+                                </div>
+                              ) : (
+                                <div
+                                  className={`mx-auto w-full ${
                                     feat.wideMockup
-                                      ? "(max-width: 1024px) 100vw, 680px"
-                                      : "(max-width: 1024px) 100vw, 540px"
-                                  }
-                                  className="block h-auto w-full object-contain"
-                                />
-                              </div>
+                                      ? "max-w-[680px]"
+                                      : "max-w-[540px]"
+                                  } ${
+                                    isRelaxed
+                                      ? reverse
+                                        ? "md:order-1 lg:-ml-[24px]"
+                                        : "md:order-2 lg:-mr-[24px]"
+                                      : reverse
+                                        ? "md:order-1"
+                                        : "md:order-2"
+                                  }`}
+                                >
+                                  <Image
+                                    src={imgSrc}
+                                    alt={feat.title}
+                                    width={feat.wideMockup ? 2267 : 1600}
+                                    height={2200}
+                                    sizes={
+                                      feat.wideMockup
+                                        ? "(max-width: 1024px) 100vw, 680px"
+                                        : "(max-width: 1024px) 100vw, 540px"
+                                    }
+                                    className="block h-auto w-full object-contain"
+                                  />
+                                </div>
+                              )
                             ) : (
                               <div
                                 className={`relative w-full overflow-visible ${
@@ -884,30 +932,34 @@ export default function CaseStudyRenderer({
                     : "gap-6 md:gap-[36px]"
                 }`}
               >
-                <div className={SECTION_GUTTER}>
-                  <div className="flex flex-col gap-4 md:gap-[24px]">
-                    <h2
-                      className="text-[24px] font-bold leading-[1.2] md:text-[28px] lg:text-[32px]"
-                      style={{ color: headingColor }}
-                    >
-                      {section.heading}
-                    </h2>
-                    {section.intro && (
-                      <p
-                        className="text-[16px] leading-[1.35] md:text-[18px] lg:text-[20px]"
-                        style={{
-                          color: resolveTextColor(
-                            section.textColorVariant,
-                            accentColor,
-                            section.customTextColor,
-                          ),
-                        }}
-                      >
-                        {section.intro}
-                      </p>
-                    )}
+                {(section.heading || section.intro) && (
+                  <div className={SECTION_GUTTER}>
+                    <div className="flex flex-col gap-4 md:gap-[24px]">
+                      {section.heading && (
+                        <h2
+                          className="text-[24px] font-bold leading-[1.2] md:text-[28px] lg:text-[32px]"
+                          style={{ color: headingColor }}
+                        >
+                          {section.heading}
+                        </h2>
+                      )}
+                      {section.intro && (
+                        <p
+                          className="text-[16px] leading-[1.35] md:text-[18px] lg:text-[20px]"
+                          style={{
+                            color: resolveTextColor(
+                              section.textColorVariant,
+                              accentColor,
+                              section.customTextColor,
+                            ),
+                          }}
+                        >
+                          {section.intro}
+                        </p>
+                      )}
+                    </div>
                   </div>
-                </div>
+                )}
 
                 <div
                   className={
@@ -945,12 +997,16 @@ export default function CaseStudyRenderer({
                           className={
                             section.layout === "grid-2"
                               ? `mx-auto w-full ${alignClass}`
-                              : "w-full"
+                              : imgItem.maxWidth
+                                ? "mx-auto w-full"
+                                : "w-full"
                           }
                           style={
                             section.layout === "grid-2"
                               ? { maxWidth: `${w}px` }
-                              : undefined
+                              : imgItem.maxWidth
+                                ? { maxWidth: `${imgItem.maxWidth}px` }
+                                : undefined
                           }
                         >
                           <Image
