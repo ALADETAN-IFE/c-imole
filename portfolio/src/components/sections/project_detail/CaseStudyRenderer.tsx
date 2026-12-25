@@ -789,9 +789,9 @@ export default function CaseStudyRenderer({
                             <div
                               className={`relative w-full overflow-visible ${
                                 feat.wideMockup
-                                  ? "min-h-[460px] md:min-h-[680px] lg:min-h-[900px]"
+                                  ? "min-h-[520px] md:min-h-[780px] lg:min-h-[1040px]"
                                   : isPortrait
-                                    ? "min-h-[440px] md:min-h-[640px] lg:min-h-[860px]"
+                                    ? "min-h-[500px] md:min-h-[740px] lg:min-h-[1000px]"
                                     : "min-h-[260px] md:min-h-[320px]"
                               } ${
                                 isPortrait && isRelaxed
