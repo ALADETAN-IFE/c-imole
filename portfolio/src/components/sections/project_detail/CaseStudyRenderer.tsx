@@ -454,15 +454,19 @@ export default function CaseStudyRenderer({
             return (
               <section key={key} className={wrapperClass}>
                 <div
-                  className={`grid grid-cols-1 items-center gap-8 bg-muted pt-10 md:grid-cols-[1.1fr_0.9fr] lg:pl-section-x ${
+                  className={`grid grid-cols-1 items-center gap-4 bg-muted pt-10 md:grid-cols-[1.1fr_0.9fr] md:gap-8 lg:pl-section-x ${
                     section.fullWidth
-                      ? "px-6 md:min-h-[700px] md:pl-12 md:pr-0 lg:min-h-[919px] pb-0 md:pt-16"
+                      ? "pl-6 pr-0 pb-0 md:min-h-[700px] md:pl-12 md:pt-16 lg:min-h-[919px]"
                       : imgSrc
                         ? "px-6 pb-0 md:px-12 md:pt-14"
                         : "px-6 py-10 md:px-12 md:py-12"
                   }`}
                 >
-                  <div className="flex flex-col gap-3 pb-4 md:pb-14">
+                  <div
+                    className={`flex flex-col gap-3 pb-2 md:pb-14 ${
+                      section.fullWidth ? "pr-6 md:pr-0" : ""
+                    }`}
+                  >
                     <h2
                       className="text-[24px] font-bold leading-[1.2] md:text-[28px] lg:text-[32px]"
                       style={{ color: accentColor }}
@@ -495,7 +499,7 @@ export default function CaseStudyRenderer({
                     <div
                       className={`relative w-full self-end overflow-hidden ${
                         section.fullWidth
-                          ? "min-h-[360px] md:min-h-[640px] lg:min-h-[860px]"
+                          ? "min-h-[340px] sm:min-h-[420px] md:min-h-[640px] lg:min-h-[860px]"
                           : "min-h-[280px] md:min-h-[420px]"
                       }`}
                     >
@@ -506,7 +510,7 @@ export default function CaseStudyRenderer({
                         sizes="(max-width: 768px) 100vw, 560px"
                         className={`object-contain ${
                           section.fullWidth
-                            ? "object-bottom md:object-right-bottom"
+                            ? "object-right-bottom"
                             : "object-bottom"
                         }`}
                       />
