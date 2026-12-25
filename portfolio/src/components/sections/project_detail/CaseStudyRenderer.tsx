@@ -691,7 +691,7 @@ export default function CaseStudyRenderer({
               <section
                 key={key}
                 className={`${SECTION_GUTTER} overflow-x-clip ${
-                  isRelaxedSection ? "mt-16 md:mt-[140px]" : ""
+                  isRelaxedSection ? "mt-4 md:mt-[40px]" : ""
                 }`}
               >
                 <div
@@ -708,7 +708,7 @@ export default function CaseStudyRenderer({
                   <div
                     className={`flex flex-col ${
                       section.featureGap === "relaxed"
-                        ? "gap-14 md:gap-[88px] lg:gap-[112px]"
+                        ? "gap-12 md:gap-16 lg:gap-[80px]"
                         : "gap-12"
                     }`}
                     style={
@@ -738,12 +738,12 @@ export default function CaseStudyRenderer({
                       const alignTop = feat.textVerticalAlign === "top";
                       const gridColsClass = feat.wideMockup
                         ? reverse
-                          ? "lg:grid-cols-[840px_1fr]"
-                          : "lg:grid-cols-[1fr_840px]"
+                          ? "lg:grid-cols-[680px_1fr]"
+                          : "lg:grid-cols-[1fr_680px]"
                         : isPortrait
                           ? reverse
-                            ? "lg:grid-cols-[720px_1fr]"
-                            : "lg:grid-cols-[1fr_720px]"
+                            ? "lg:grid-cols-[540px_1fr]"
+                            : "lg:grid-cols-[1fr_540px]"
                           : reverse
                             ? "lg:grid-cols-[500px_1fr]"
                             : "lg:grid-cols-[1fr_500px]";
@@ -785,41 +785,57 @@ export default function CaseStudyRenderer({
                               {feat.description}
                             </p>
                           </div>
-                          {imgSrc && (
-                            <div
-                              className={`relative w-full overflow-visible ${
-                                feat.wideMockup
-                                  ? "min-h-[520px] md:min-h-[780px] lg:min-h-[1040px]"
-                                  : isPortrait
-                                    ? "min-h-[500px] md:min-h-[740px] lg:min-h-[1000px]"
-                                    : "min-h-[260px] md:min-h-[320px]"
-                              } ${
-                                isPortrait && isRelaxed
-                                  ? reverse
-                                    ? feat.wideMockup
-                                      ? "md:order-1 lg:-ml-[56px]"
-                                      : "md:order-1 lg:-ml-[48px]"
-                                    : "md:order-2 lg:-mr-[48px]"
-                                  : reverse
-                                    ? "md:order-1"
-                                    : "md:order-2"
-                              }`}
-                            >
-                              <Image
-                                src={imgSrc}
-                                alt={feat.title}
-                                fill
-                                sizes={
+                          {imgSrc &&
+                            (isPortrait ? (
+                              <div
+                                className={`mx-auto w-full ${
                                   feat.wideMockup
-                                    ? "(max-width: 1024px) 100vw, 840px"
-                                    : isPortrait
-                                      ? "(max-width: 1024px) 100vw, 720px"
+                                    ? "max-w-[680px]"
+                                    : "max-w-[540px]"
+                                } ${
+                                  isRelaxed
+                                    ? reverse
+                                      ? "md:order-1 lg:-ml-[24px]"
+                                      : "md:order-2 lg:-mr-[24px]"
+                                    : reverse
+                                      ? "md:order-1"
+                                      : "md:order-2"
+                                }`}
+                              >
+                                <Image
+                                  src={imgSrc}
+                                  alt={feat.title}
+                                  width={feat.wideMockup ? 2267 : 1600}
+                                  height={2200}
+                                  sizes={
+                                    feat.wideMockup
+                                      ? "(max-width: 1024px) 100vw, 680px"
+                                      : "(max-width: 1024px) 100vw, 540px"
+                                  }
+                                  className="block h-auto w-full object-contain"
+                                />
+                              </div>
+                            ) : (
+                              <div
+                                className={`relative w-full overflow-visible ${
+                                  feat.wideMockup
+                                    ? "min-h-[520px] md:min-h-[780px] lg:min-h-[1040px]"
+                                    : "min-h-[260px] md:min-h-[320px]"
+                                } ${reverse ? "md:order-1" : "md:order-2"}`}
+                              >
+                                <Image
+                                  src={imgSrc}
+                                  alt={feat.title}
+                                  fill
+                                  sizes={
+                                    feat.wideMockup
+                                      ? "(max-width: 1024px) 100vw, 840px"
                                       : "(max-width: 1024px) 100vw, 500px"
-                                }
-                                className="object-contain"
-                              />
-                            </div>
-                          )}
+                                  }
+                                  className="object-contain"
+                                />
+                              </div>
+                            ))}
                         </div>
                       );
                     })}
