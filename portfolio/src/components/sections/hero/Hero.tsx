@@ -5,14 +5,14 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative mx-auto w-full max-w-360 px-6 pt-28 pb-16 sm:px-8 md:px-12 md:pt-32 lg:min-h-157.25 lg:px-section-x lg:pt-34 lg:pb-0"
+      className="relative mx-auto w-full max-w-360 px-6 pt-28 pb-16 sm:px-8 md:px-12 md:pt-32 lg:min-h-[450px] lg:px-12 lg:pt-28 lg:pb-0 xl:min-h-[545px] xl:px-section-x xl:pt-32 min-[1400px]:min-h-157.25 min-[1400px]:pt-34"
     >
-      <div className="relative z-10 max-w-136.25">
+      <div className="relative z-10 max-w-136.25 lg:max-w-[430px] xl:max-w-[495px] min-[1400px]:max-w-136.25">
         <p className="text-[18px] font-normal tracking-normal text-primary">
           UX/UI DESIGNER
         </p>
 
-        <h1 className="mt-4 font-display text-[40px] leading-[1.15] font-normal text-text sm:text-[52px] lg:mt-7.5 lg:text-[62px] lg:leading-17.5">
+        <h1 className="mt-4 font-display text-[40px] leading-[1.15] font-normal text-text sm:text-[52px] lg:mt-6 lg:text-[46px] lg:leading-[1.15] xl:mt-7 xl:text-[56px] xl:leading-[1.12] min-[1400px]:mt-7.5 min-[1400px]:text-[62px] min-[1400px]:leading-17.5">
           Hello, my name is Christiana Omole
         </h1>
 

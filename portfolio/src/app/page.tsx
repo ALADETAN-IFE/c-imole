@@ -17,7 +17,7 @@ export default function Home() {
       <div className="relative mx-auto w-full max-w-375">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 right-0 hidden h-157.25 w-180 overflow-hidden lg:block"
+          className="pointer-events-none absolute top-0 right-0 hidden h-157.25 w-180 origin-top-right overflow-hidden lg:block lg:scale-[0.68] xl:scale-[0.86] min-[1400px]:scale-100"
         >
           <div className="absolute -right-14.25 bottom-0 h-219.25 w-194.25">
             <Image

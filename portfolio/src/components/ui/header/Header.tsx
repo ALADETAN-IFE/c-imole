@@ -77,7 +77,7 @@ export default function Header() {
         />
       </div>
 
-      <div className="relative flex w-full max-w-[1440px] items-center justify-between px-6 sm:px-8 md:px-12 lg:px-section-x">
+      <div className="relative flex w-full max-w-[1440px] items-center justify-between px-6 sm:px-8 md:px-12 lg:px-12 xl:px-section-x">
         <Link
           href="#home"
           onClick={() => handleNavClick("#home")}
@@ -89,7 +89,7 @@ export default function Header() {
         {/* Desktop & Tablet Navigation */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-10 md:flex lg:gap-[118px]"
+          className="hidden items-center gap-10 md:flex lg:gap-14 xl:gap-20 min-[1400px]:gap-[118px]"
         >
           {navLinks.map((link) => {
             const isActive = activeHash === link.href;
