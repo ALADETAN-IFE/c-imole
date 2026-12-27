@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import { FadeIn } from "@/components/animation";
 import CaseStudyRenderer, {
   resolveTextColor,
 } from "@/components/sections/project_detail/CaseStudyRenderer";
@@ -73,12 +74,12 @@ async function ProjectDetailContent({
           <Link
             href="/#projects"
             aria-label="Back to projects"
-            className="absolute left-0 inline-flex items-center gap-2 rounded-md p-2 text-text transition-colors hover:bg-surface hover:text-primary"
+            className="group absolute left-0 inline-flex items-center gap-2 rounded-md p-2 text-text transition-colors hover:bg-surface hover:text-primary"
           >
-            <ArrowLeft className="h-6 w-6" />
+            <ArrowLeft className="h-6 w-6 transition-transform duration-200 group-hover:-translate-x-0.5" />
           </Link>
 
-          <div className="px-10 text-center">
+          <FadeIn direction="up" viewportAmount="some" className="px-10 text-center">
             <h1
               className="text-[32px] leading-none font-medium tracking-tight uppercase sm:text-[48px] md:text-[64px] lg:text-[76px]"
               style={{ color: accentColor }}
@@ -90,13 +91,13 @@ async function ProjectDetailContent({
                 {project.subtitle}
               </p>
             )}
-          </div>
+          </FadeIn>
         </div>
       </header>
 
       {/* Hero Mockup */}
       {heroSrc && (
-        <div className="mx-auto mt-8 w-full max-w-[1440px] md:mt-12">
+        <FadeIn direction="up" delay={0.12} viewportAmount="some" className="mx-auto mt-8 w-full max-w-[1440px] md:mt-12">
           {isPhoneShowcase ? (
             <div
               className={`relative mx-auto h-[320px] w-full sm:h-[440px] ${
@@ -124,7 +125,7 @@ async function ProjectDetailContent({
               />
             </div>
           )}
-        </div>
+        </FadeIn>
       )}
 
       {/* Modular Case Study Sections */}

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FadeIn } from "@/components/animation";
 import type {
   CaseStudySection,
   HeadingVariant,
@@ -99,8 +100,8 @@ export default function CaseStudyRenderer({
     <div className="flex flex-col gap-12 md:gap-[80px]">
       {sections.map((section, idx) => {
         const key = section._key || `${section._type}-${idx}`;
-
-        switch (section._type) {
+        const content = (() => {
+          switch (section._type) {
           case "richTextSection": {
             const headingColor = getHeadingColor(
               section.headingVariant,
@@ -420,7 +421,7 @@ export default function CaseStudyRenderer({
                           className="flex flex-col items-center gap-2"
                           title={tool.name}
                         >
-                          <div className="flex h-[84px] w-[84px] items-center justify-center rounded-full bg-surface shadow-card md:h-[100px] md:w-[100px]">
+                          <div className="flex h-[84px] w-[84px] items-center justify-center rounded-full bg-surface shadow-card transition-all duration-200 hover:scale-105 hover:shadow-md md:h-[100px] md:w-[100px]">
                             {iconSrc ? (
                               <Image
                                 src={iconSrc}
@@ -1062,6 +1063,15 @@ export default function CaseStudyRenderer({
           default:
             return null;
         }
+        })();
+
+        if (!content) return null;
+
+        return (
+          <FadeIn key={key} direction="up" viewportAmount={0.12} fullWidth>
+            {content}
+          </FadeIn>
+        );
       })}
     </div>
   );

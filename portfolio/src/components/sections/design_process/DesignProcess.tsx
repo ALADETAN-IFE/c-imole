@@ -1,3 +1,5 @@
+import { FadeIn, StaggerContainer, StaggerItem } from "@/components/animation";
+
 interface ProcessStep {
   number: string;
   title: string;
@@ -70,24 +72,28 @@ const DesignProcess = () => {
       id="process"
       className="mx-auto flex w-full max-w-[1440px] flex-col items-center px-6 sm:px-8 md:px-12 lg:px-section-x"
     >
-      <div className="text-center text-text">
+      <FadeIn direction="up" className="text-center text-text">
         <p className="text-[20px] font-normal leading-normal md:text-[24px]">
           HOW I WORK
         </p>
         <h2 className="mt-2 text-[32px] font-semibold leading-normal md:text-[35px]">
           THE PROCESS
         </h2>
-      </div>
+      </FadeIn>
 
-      <div className="mt-12 grid w-full max-w-[1041px] grid-cols-1 gap-y-10 sm:grid-cols-2 lg:mt-[80px] lg:grid-cols-4 lg:gap-y-[50px]">
+      <StaggerContainer
+        staggerChildren={0.08}
+        viewportAmount={0.1}
+        className="mt-12 grid w-full max-w-[1041px] grid-cols-1 gap-y-10 sm:grid-cols-2 lg:mt-[80px] lg:grid-cols-4 lg:gap-y-[50px]"
+      >
         {processSteps.map((step, index) => {
           const hasTabletDivider = index % 2 === 0;
           const hasDesktopDivider = index % 4 !== 3;
 
           return (
-            <div
+            <StaggerItem
               key={step.number}
-              className={`bg-background px-2 py-4 sm:px-6 lg:min-h-[467px] lg:px-[36px] lg:py-[24px] xl:px-[52px] ${
+              className={`bg-background px-2 py-4 transition-colors duration-200 hover:bg-surface/80 sm:px-6 lg:min-h-[467px] lg:px-[36px] lg:py-[24px] xl:px-[52px] ${
                 hasTabletDivider ? "sm:border-r sm:border-text lg:border-r-0" : ""
               } ${hasDesktopDivider ? "lg:border-r lg:border-text" : ""}`}
             >
@@ -106,10 +112,10 @@ const DesignProcess = () => {
               <p className="mt-4 text-[18px] font-normal leading-normal text-text-muted">
                 {step.description}
               </p>
-            </div>
+            </StaggerItem>
           );
         })}
-      </div>
+      </StaggerContainer>
     </section>
   );
 };

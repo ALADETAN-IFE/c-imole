@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FadeIn } from "@/components/animation";
 import { FALLBACK_PROJECTS } from "@/data/fallbackProjects";
 import { getSanityProjects, resolveImageUrl } from "@/lib/sanity";
 
@@ -13,12 +14,12 @@ const Portfolio = async () => {
       id="projects"
       className="mx-auto flex w-full max-w-[1440px] flex-col items-center gap-[50px] px-6 sm:px-8 md:gap-[80px] md:px-12 lg:px-section-x"
     >
-      <div className="flex flex-col items-center justify-center gap-[4px]">
+      <FadeIn direction="up" className="flex flex-col items-center justify-center gap-[4px]">
         <h2 className="text-center text-[35px] font-semibold leading-normal text-text">
           Projects
         </h2>
         <div className="h-[4px] w-[100px] rounded-xs bg-primary" />
-      </div>
+      </FadeIn>
 
       <div className="flex w-full max-w-[992px] flex-col gap-12 md:gap-16 lg:gap-[80px]">
         {projects.map((project, index) => {
@@ -34,10 +35,16 @@ const Portfolio = async () => {
           );
 
           return (
-            <article
+            <FadeIn
               key={project._id}
-              className="grid w-full grid-cols-1 overflow-hidden rounded-xl bg-surface shadow-card md:min-h-[420px] md:grid-cols-2 lg:min-h-[524px]"
+              direction="up"
+              delay={index * 0.08}
+              viewportAmount={0.15}
+              fullWidth
             >
+              <article
+                className="group grid w-full grid-cols-1 overflow-hidden rounded-xl bg-surface shadow-card transition-shadow duration-300 hover:shadow-xl md:min-h-[420px] md:grid-cols-2 lg:min-h-[524px]"
+              >
               {/* Text Content */}
               <div
                 className={`flex flex-col justify-center px-6 py-8 sm:px-8 md:py-10 lg:px-[36px] lg:py-12 ${
@@ -76,7 +83,7 @@ const Portfolio = async () => {
                         alt={`${project.title} mockup`}
                         width={493}
                         height={524}
-                        className="h-full w-auto object-contain md:hidden"
+                        className="h-full w-auto object-contain transition-transform duration-500 ease-out group-hover:scale-105 md:hidden"
                         style={{
                           maskImage:
                             "linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)",
@@ -89,7 +96,7 @@ const Portfolio = async () => {
                         alt={`${project.title} mockup`}
                         fill
                         sizes="(max-width: 768px) 100vw, 496px"
-                        className="hidden object-cover md:block"
+                        className="hidden object-cover transition-transform duration-500 ease-out group-hover:scale-105 md:block"
                       />
                     </>
                   ) : (
@@ -98,9 +105,9 @@ const Portfolio = async () => {
                       alt={`${project.title} mockup`}
                       fill
                       sizes="(max-width: 768px) 100vw, 496px"
-                      className={
+                      className={`transition-transform duration-500 ease-out group-hover:scale-105 ${
                         isElisha ? "object-cover object-top" : "object-cover"
-                      }
+                      }`}
                     />
                   )
                 ) : (
@@ -117,6 +124,7 @@ const Portfolio = async () => {
                 )}
               </div>
             </article>
+            </FadeIn>
           );
         })}
       </div>
