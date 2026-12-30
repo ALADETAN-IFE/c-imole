@@ -1,12 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+
+type ResponseState = {
+  type: "success" | "error";
+  message: string;
+};
 
 const ContactForm = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [response, setResponse] = useState<ResponseState | null>(null);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -15,20 +21,31 @@ const ContactForm = () => {
       `Name: ${name}\nEmail: ${email}\n\n${message}`,
     );
 
-    setStatusMessage("Opening your email client...");
-    window.location.href = `mailto:christianachristopher09@gmail.com?subject=${subject}&body=${body}`;
+    setResponse({
+      type: "success",
+      message: "Your email app is opening with your message.",
+    });
+    setTimeout(() => {
+      window.location.href = `mailto:christianachristopher09@gmail.com?subject=${subject}&body=${body}`;
+      setResponse(null);
+    }, 2000);
   };
 
   return (
     <form onSubmit={handleSubmit} className="flex w-full flex-col gap-[30px]">
-      {statusMessage && (
-        <p
-          role="status"
-          className="rounded-md border border-primary/20 bg-primary/10 px-3 py-2 text-[14px] text-primary"
-        >
-          {statusMessage}
-        </p>
-      )}
+      <AnimatePresence>
+        {response && (
+          <motion.p
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            role="status"
+            className="rounded-md border border-primary/20 bg-primary/10 px-3 py-2 text-[14px] font-medium text-primary"
+          >
+            {response.message}
+          </motion.p>
+        )}
+      </AnimatePresence>
 
       <div className="flex flex-col gap-field-gap">
         <label
@@ -85,7 +102,7 @@ const ContactForm = () => {
 
       <button
         type="submit"
-        className="flex h-[43px] w-[89px] cursor-pointer items-center justify-center self-end rounded-md bg-primary p-[10px] text-[18px] font-normal text-white transition-colors hover:bg-primary-hover"
+        className="flex h-[43px] w-[89px] cursor-pointer items-center justify-center self-end rounded-md bg-primary p-[10px] text-[18px] font-normal text-white transition-all duration-200 hover:scale-[1.03] hover:bg-primary-hover active:scale-[0.97]"
       >
         Send
       </button>
