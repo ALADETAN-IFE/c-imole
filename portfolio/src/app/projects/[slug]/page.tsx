@@ -15,7 +15,9 @@ import {
 import {
   getSanityProjectBySlug,
   getSanityProjectSlugs,
+  isSanityConfigured,
   resolveImageUrl,
+  urlFor,
 } from "@/lib/sanity";
 
 export async function generateStaticParams() {
@@ -38,15 +40,33 @@ export async function generateMetadata({
 
   const title = `${project.title} — Christiana Omole`;
   const description = project.summary;
-  const seoImage =
-    resolveImageUrl(
-      project.heroImage ??
-        project.heroImageUrl ??
-        project.cardImage ??
-        project.cardImageUrl,
+  const rawImage =
+    project.heroImage ??
+    project.heroImageUrl ??
+    project.cardImage ??
+    project.cardImageUrl;
+
+  let seoImage: string | undefined;
+  if (rawImage && typeof rawImage === "object" && isSanityConfigured) {
+    try {
+      seoImage = urlFor(rawImage)
+        .width(1200)
+        .height(630)
+        .fit("crop")
+        .format("jpg")
+        .quality(85)
+        .url();
+    } catch {
+      seoImage = project.heroImageUrl || project.cardImageUrl;
+    }
+  } else {
+    seoImage = resolveImageUrl(
+      rawImage,
       project.heroImageUrl || project.cardImageUrl,
       1200,
-    ) || "/assets/hero/portrait.png";
+    );
+  }
+  seoImage = seoImage || "/assets/hero/portrait.png";
 
   return {
     title,
@@ -58,6 +78,8 @@ export async function generateMetadata({
       images: [
         {
           url: seoImage,
+          width: 1200,
+          height: 630,
           alt: `${project.title} — Christiana Omole`,
         },
       ],
