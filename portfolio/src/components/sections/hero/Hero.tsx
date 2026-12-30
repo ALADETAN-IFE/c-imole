@@ -43,7 +43,10 @@ const Hero = () => {
               Projects
             </Link>
             <a
-              href="#contact"
+              href="/docs/Christiana-Ololade-Omole-CV.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              download="Christiana-Ololade-Omole-CV.pdf"
               className="flex h-8.75 w-33.25 items-center justify-center rounded-md border border-secondary p-2.5 text-base font-normal text-text transition-all duration-200 hover:scale-[1.03] hover:bg-secondary hover:text-white active:scale-[0.97]"
             >
               Download CV
