@@ -62,12 +62,21 @@ export const metadata: Metadata = {
       "I'm a product designer with 2 years experience, building interfaces for logistics, tourism, education, food, and consumer web applications.",
     type: "website",
     siteName: "Christiana Omole",
+    images: [
+      {
+        url: "/assets/hero/portrait.png",
+        width: 720,
+        height: 975,
+        alt: "Christiana Omole - UX/UI Designer",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Christiana Omole - UX/UI Designer",
     description:
       "I'm a product designer with 2 years experience, building interfaces for logistics, tourism, education, food, and consumer web applications.",
+    images: ["/assets/hero/portrait.png"],
   },
 };
 

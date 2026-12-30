@@ -36,9 +36,38 @@ export async function generateMetadata({
     return { title: "Project Not Found — Christiana Omole" };
   }
 
+  const title = `${project.title} — Christiana Omole`;
+  const description = project.summary;
+  const seoImage =
+    resolveImageUrl(
+      project.heroImage ??
+        project.heroImageUrl ??
+        project.cardImage ??
+        project.cardImageUrl,
+      project.heroImageUrl || project.cardImageUrl,
+      1200,
+    ) || "/assets/hero/portrait.png";
+
   return {
-    title: `${project.title} — Christiana Omole`,
-    description: project.summary,
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      type: "article",
+      images: [
+        {
+          url: seoImage,
+          alt: `${project.title} — Christiana Omole`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [seoImage],
+    },
   };
 }
 
